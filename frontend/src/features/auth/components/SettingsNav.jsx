@@ -8,6 +8,7 @@ const ITEMS = [
     { id: "security", to: PATHS.settingsSecurity },
     { id: "sessions", to: PATHS.settingsSessions },
     { id: "notifications", to: PATHS.settingsNotifications },
+    { id: "language", to: PATHS.settingsLanguage },
 ];
 
 /** In-page navigation between the account settings screens; the current one carries `aria-current="page"`. */
