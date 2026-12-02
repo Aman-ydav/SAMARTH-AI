@@ -101,6 +101,8 @@ export const lazySettingsNotifications = () =>
     import("@/features/notifications/pages/SettingsNotificationsPage.jsx").then(
         toRoute
     );
+export const lazySettingsLanguage = () =>
+    import("@/features/auth/pages/SettingsLanguagePage.jsx").then(toRoute);
 export const lazyRecommendations = () =>
     import("@/features/learning/pages/RecommendationsPage.jsx").then(toRoute);
 export const lazyCourses = () =>

@@ -43,6 +43,7 @@ import {
     lazySecurity,
     lazySessions,
     lazySettingsNotifications,
+    lazySettingsLanguage,
     lazyLabs,
     lazyDashboard,
     lazyGaps,
@@ -167,7 +168,7 @@ const learnerRoutes = [
         lazySettingsNotifications,
         "settings.notifications"
     ),
-    soon(PATHS.settingsLanguage, "nav:sidebar.settings"),
+    acct(PATHS.settingsLanguage, lazySettingsLanguage, "settings.language"),
 ];
 
 const trainerRoutes = [
