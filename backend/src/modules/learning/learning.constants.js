@@ -7,6 +7,7 @@ export const LEARNING_LIMITS = Object.freeze({
     searchMaxLength: 100,
     // The most courses read for one request: the catalogue is filtered and ranked in memory, so it needs a ceiling (BE-25).
     catalogueMax: 500,
+    syncMaxCourses: 500,
     // BE-25: every list is bounded.
     listMax: 100,
     recommendationsMax: 100,
@@ -25,5 +26,10 @@ export const LEARNING_RATE_LIMITS = Object.freeze({
         name: "learning-write",
         windowMs: 15 * MINUTE_MS,
         limit: 60,
+    },
+    sync: {
+        name: "learning-sync",
+        windowMs: 15 * MINUTE_MS,
+        limit: 10,
     },
 });

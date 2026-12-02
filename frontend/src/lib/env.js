@@ -27,6 +27,7 @@ const publicEnvSchema = z.object({
     VITE_CLOUDINARY_CLOUD_NAME: z.string().trim().optional().catch(undefined),
     VITE_ALLOW_INDEXING: flagSchema.optional().catch(undefined),
     VITE_VAPID_PUBLIC_KEY: z.string().trim().optional().catch(undefined),
+    VITE_IGOT_MODE: z.enum(["mock", "live"]).optional().catch(undefined),
 });
 
 /**
@@ -49,6 +50,7 @@ export function parseEnv(raw = {}, mode = {}) {
         cloudinaryCloudName: values.VITE_CLOUDINARY_CLOUD_NAME || "",
         allowIndexing: values.VITE_ALLOW_INDEXING ?? true,
         vapidPublicKey: values.VITE_VAPID_PUBLIC_KEY || "",
+        igotMode: values.VITE_IGOT_MODE ?? "mock",
         isDev: Boolean(mode.DEV),
         isProd: Boolean(mode.PROD),
         isTest: mode.MODE === "test",

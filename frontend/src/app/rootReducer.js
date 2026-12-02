@@ -15,6 +15,7 @@ import {
 } from "@/features/admin";
 import { competencyProfileReducer } from "@/features/competencies/slice/competencyProfileSlice";
 import { dashboardReducer } from "@/features/dashboard/slice/dashboardSlice";
+import { learningReducer } from "@/features/learning";
 import { notificationsReducer } from "@/features/notifications";
 import { onboardingReducer } from "@/features/onboarding";
 import { quizReducer } from "@/features/quiz/slice/quizSlice";
@@ -31,6 +32,7 @@ const appReducer = combineReducers({
     audit: auditReducer,
     competencyProfile: competencyProfileReducer,
     dashboard: dashboardReducer,
+    learning: learningReducer,
     notifications: notificationsReducer,
     onboarding: onboardingReducer,
     quiz: quizReducer,
