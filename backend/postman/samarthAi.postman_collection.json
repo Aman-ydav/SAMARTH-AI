@@ -26616,6 +26616,86 @@
           "response": []
         }
       ]
+    },
+    {
+      "name": "Certificates",
+      "item": [
+        {
+          "name": "GET /certificates/me - no cookie is 401",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{apiPrefix}}/certificates/me"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const sai = eval(pm.collectionVariables.get(\"saiLib\"))(pm);",
+                  "sai.fail(401, \"AUTH_REQUIRED\", { noFieldErrors: true });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /certificates/verify/:code - unknown code is 404 (public, no cookie)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{apiPrefix}}/certificates/verify/{{certificateCode}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const sai = eval(pm.collectionVariables.get(\"saiLib\"))(pm);",
+                  "sai.fail(404, \"CERTIFICATE_NOT_FOUND\", { noFieldErrors: true });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /certificates/verify/:code - malformed code is 400",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{apiPrefix}}/certificates/verify/{{badCertificateCode}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const sai = eval(pm.collectionVariables.get(\"saiLib\"))(pm);",
+                  "sai.fail(400, \"VALIDATION_ERROR\");"
+                ]
+              }
+            }
+          ]
+        }
+      ]
     }
   ],
   "event": [
@@ -26743,6 +26823,14 @@
       "key": "userId",
       "value": "000000000000000000000003",
       "type": "string"
+    },
+    {
+      "key": "certificateCode",
+      "value": "zzzz-zzzz-zzzz-zzzz"
+    },
+    {
+      "key": "badCertificateCode",
+      "value": "bad%20code!"
     }
   ]
 }

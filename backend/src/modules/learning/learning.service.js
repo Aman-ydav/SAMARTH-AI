@@ -3,6 +3,7 @@ import { env } from "#config/env.js";
 import { ERROR_CODES } from "#constants/errorCodes.js";
 import { igotAdapter } from "#integrations/igot/index.js";
 import { ApiError } from "#utils/apiError.js";
+import { issueCertificate } from "#modules/certificates/index.js";
 import { anyOf } from "#utils/mongoOps.js";
 import { calculateGapAnalysis } from "../competency/competencyGap.service.js";
 import {
@@ -314,7 +315,22 @@ export async function updateEnrolmentProgress(
         throw ApiError.notFound(ERROR_CODES.ENROLMENT_NOT_FOUND);
     }
 
+    if (status === "completed") await issueCompletionCertificate(userId, courseId);
+
     return enrolment;
+}
+
+/** Completing a course issues its certificate once (idempotent); the title comes from the catalogue. */
+async function issueCompletionCertificate(userId, courseId) {
+    let course;
+    try {
+        course = await getCourseById(courseId);
+    } catch (error) {
+        // A course missing from the catalogue has no title to print: skip the certificate, keep the progress saved.
+        if (error?.statusCode === 404) return;
+        throw error;
+    }
+    await issueCertificate({ userId, courseId, courseTitle: course.title });
 }
 
 /**
@@ -352,6 +368,11 @@ export async function simulateCourseCompletion(
     enrolment.status = "completed";
     enrolment.completedAt = enrolment.completedAt || new Date();
     await enrolment.save();
+    await issueCertificate({
+        userId,
+        courseId: enrolment.courseId,
+        courseTitle: course.title,
+    });
 
     const now = new Date();
     const existingComp = await UserCompetency.findOne({
