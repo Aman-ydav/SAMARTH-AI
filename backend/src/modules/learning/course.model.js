@@ -6,6 +6,12 @@ const MAX_CURRICULUM_ITEMS = 30;
 const courseSchema = new mongoose.Schema(
     {
         _id: { type: String, required: true, trim: true, maxlength: 64 },
+        externalId: { type: String, trim: true, maxlength: 64 },
+        source: {
+            type: String,
+            enum: ["igot", "tpac", "internal"],
+            default: "igot",
+        },
         title: { type: String, required: true, trim: true, maxlength: 200 },
         provider: {
             type: String,

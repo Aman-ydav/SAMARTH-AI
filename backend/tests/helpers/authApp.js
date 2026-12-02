@@ -1,6 +1,7 @@
 import { vi } from "vitest";
 import { createAdminRouter } from "#modules/admin/index.js";
 import { createAuthRouter } from "#modules/auth/index.js";
+import { createLearningRouter } from "#modules/learning/index.js";
 import { createOrganisationRouter } from "#modules/organisations/index.js";
 import { createUsersRouter } from "#modules/users/index.js";
 import { TEST_PASSWORD } from "#tests/factories/user.factory.js";
@@ -29,6 +30,7 @@ export function buildAuthApp({
             api.use("/profile", createUsersRouter(deps));
             api.use("/admin", createAdminRouter(deps));
             api.use("/organisations", createOrganisationRouter(deps));
+            api.use("/learning", createLearningRouter(deps));
             extraRoutes?.(api, deps);
         },
     });

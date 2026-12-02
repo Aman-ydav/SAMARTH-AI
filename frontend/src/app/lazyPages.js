@@ -99,6 +99,14 @@ export const lazyQuizResult = () =>
     import("@/features/quiz/pages/QuizResultPage.jsx").then(toRoute);
 export const lazyRecommendations = () =>
     import("@/features/learning/pages/RecommendationsPage.jsx").then(toRoute);
+export const lazyCourses = () =>
+    import("@/features/learning/pages/CoursesListPage.jsx").then(toRoute);
+export const lazyCourseDetail = () =>
+    import("@/features/learning/pages/CourseDetailPage.jsx").then(toRoute);
+export const lazyEnrolments = () =>
+    import("@/features/learning/pages/EnrolmentsPage.jsx").then(toRoute);
+export const lazyLearningPath = () =>
+    import("@/features/learning/pages/LearningPathPage.jsx").then(toRoute);
 export const lazyHelp = () =>
     import("@/features/help/pages/HelpPage.jsx").then(toRoute);
 export const lazyNotifications = () =>

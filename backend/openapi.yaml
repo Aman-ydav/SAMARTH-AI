@@ -24,6 +24,7 @@ tags:
     - name: Jobs
     - name: Notifications
     - name: Audit
+    - name: Learning
 security: []
 paths:
     /health:
@@ -3023,6 +3024,95 @@ paths:
                         application/json:
                             schema:
                                 $ref: "#/components/schemas/ErrorEnvelope"
+                "429":
+                    $ref: "#/components/responses/Error429"
+    /learning/admin/sync:
+        post:
+            tags:
+                - Learning
+            operationId: syncCourseCatalogue
+            summary: Synchronise course catalogue from the configured iGOT adapter (admin/superadmin only)
+            security:
+                - accessCookie: []
+                  csrfHeader: []
+            responses:
+                "202":
+                    description: Course catalogue sync summary
+                    headers:
+                        X-Request-Id:
+                            $ref: "#/components/headers/RequestId"
+                    content:
+                        application/json:
+                            schema:
+                                allOf:
+                                    - $ref: "#/components/schemas/SuccessEnvelope"
+                                    - type: object
+                                      properties:
+                                          statusCode:
+                                              const: 202
+                                          data:
+                                              type: object
+                                              properties:
+                                                  total:
+                                                      type: integer
+                                                  upsertedCount:
+                                                      type: integer
+                                                  modifiedCount:
+                                                      type: integer
+                                                  matchedCount:
+                                                      type: integer
+                "401":
+                    $ref: "#/components/responses/Error401"
+                "403":
+                    $ref: "#/components/responses/Error403"
+                "429":
+                    $ref: "#/components/responses/Error429"
+    /learning/me/enrolments/{id}/simulate-completion:
+        post:
+            tags:
+                - Learning
+            operationId: simulateCourseCompletion
+            summary: Simulate completion of an enrolled course and elevate competency via $max (mock mode only)
+            security:
+                - accessCookie: []
+                  csrfHeader: []
+            parameters:
+                - name: id
+                  in: path
+                  required: true
+                  description: Enrolment ObjectId or course ID slug
+                  schema:
+                      type: string
+            responses:
+                "200":
+                    description: Enrolment completed, competency elevated, and updated gap summary returned
+                    headers:
+                        X-Request-Id:
+                            $ref: "#/components/headers/RequestId"
+                    content:
+                        application/json:
+                            schema:
+                                allOf:
+                                    - $ref: "#/components/schemas/SuccessEnvelope"
+                                    - type: object
+                                      properties:
+                                          statusCode:
+                                              const: 200
+                                          data:
+                                              type: object
+                                              properties:
+                                                  enrolment:
+                                                      type: object
+                                                  course:
+                                                      type: object
+                                                  updatedCompetency:
+                                                      type: object
+                                                  gapSummary:
+                                                      type: object
+                "401":
+                    $ref: "#/components/responses/Error401"
+                "404":
+                    $ref: "#/components/responses/Error404"
                 "429":
                     $ref: "#/components/responses/Error429"
 components:

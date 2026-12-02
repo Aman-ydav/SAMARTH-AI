@@ -14,12 +14,15 @@ import {
     getMyLearningPath,
     getMyRecommendations,
     listCourses,
+    simulateCompletion,
+    syncCatalogue,
     updateProgress,
 } from "./learning.controller.js";
 import {
     courseIdParams,
     emptyQuery,
     enrolBody,
+    enrolmentIdParams,
     listCoursesQuery,
     progressBody,
     targetRoleQuery,
@@ -47,9 +50,20 @@ export function createLearningRouter({ config = env } = {}) {
         ROLES.ADMIN,
         ROLES.SUPERADMIN
     );
+    const adminRoles = authorize(ROLES.ADMIN, ROLES.SUPERADMIN);
     const readLimit = byUser(LEARNING_RATE_LIMITS.read);
     const writeLimit = byUser(LEARNING_RATE_LIMITS.write);
+    const syncLimit = byUser(LEARNING_RATE_LIMITS.sync);
     router.use(attachDeps({ config }));
+
+    router.post(
+        "/admin/sync",
+        authenticate,
+        adminRoles,
+        syncLimit,
+        validate({ query: emptyQuery }),
+        syncCatalogue
+    );
 
     router.get(
         "/courses",
@@ -106,6 +120,14 @@ export function createLearningRouter({ config = env } = {}) {
         writeLimit,
         validate({ params: courseIdParams, body: progressBody }),
         updateProgress
+    );
+    router.post(
+        "/me/enrolments/:id/simulate-completion",
+        authenticate,
+        anyRole,
+        writeLimit,
+        validate({ params: enrolmentIdParams, query: emptyQuery }),
+        simulateCompletion
     );
 
     return router;

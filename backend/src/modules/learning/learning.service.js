@@ -1,29 +1,143 @@
 import mongoose from "mongoose";
-import { readFile } from "node:fs/promises";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { env } from "#config/env.js";
 import { ERROR_CODES } from "#constants/errorCodes.js";
+import { igotAdapter } from "#integrations/igot/index.js";
 import { ApiError } from "#utils/apiError.js";
+import { anyOf } from "#utils/mongoOps.js";
+import { calculateGapAnalysis } from "../competency/competencyGap.service.js";
+import {
+    MAX_EVIDENCE_ENTRIES,
+    UserCompetency,
+} from "../competency/userCompetency.model.js";
 import { Course } from "./course.model.js";
 import { Enrolment } from "./enrolment.model.js";
 import { LEARNING_LIMITS } from "./learning.constants.js";
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const SEED_DATA_DIR = path.resolve(__dirname, "../../seed/data");
+import { courseSyncItemSchema } from "./learning.validation.js";
 
 const isDbConnected = () => mongoose.connection.readyState === 1;
 
-async function loadFallbackCourses() {
-    try {
-        const filePath = path.join(SEED_DATA_DIR, "courses.json");
-        const data = await readFile(filePath, "utf-8");
-        return JSON.parse(data);
-    } catch {
-        return [];
+function mapCourse(c) {
+    return {
+        id: c._id || c.id,
+        externalId: c.externalId || c._id || c.id,
+        source:
+            c.source || (c.provider === "NSSTA TPAC" ? "tpac" : "igot"),
+        title: c.title,
+        provider: c.provider,
+        domain: c.domain,
+        competencyId: c.competencyId,
+        targetLevel: c.targetLevel,
+        durationHours: c.durationHours,
+        rating: c.rating,
+        url: c.url,
+        thumbnail: c.thumbnail,
+        description: c.description,
+        curriculum: c.curriculum,
+    };
+}
+
+/**
+ * Syncs courses from the active iGOT adapter into MongoDB.
+ * Bounded to `LEARNING_LIMITS.syncMaxCourses` and completely idempotent on repeated runs.
+ */
+export async function syncCourseCatalogue({
+    adapter = igotAdapter,
+    limit = LEARNING_LIMITS.syncMaxCourses,
+} = {}) {
+    const cappedLimit = Math.max(
+        1,
+        Math.min(LEARNING_LIMITS.syncMaxCourses, Number(limit) || 200)
+    );
+    const { items } = await adapter.listCourses({ limit: cappedLimit });
+
+    if (!Array.isArray(items) || items.length === 0) {
+        return { total: 0, upsertedCount: 0, modifiedCount: 0, matchedCount: 0 };
     }
+
+    const bounded = items.slice(0, LEARNING_LIMITS.syncMaxCourses);
+    const validatedItems = bounded.map((raw) => {
+        const validated = courseSyncItemSchema.parse({
+            ...raw,
+            id: raw.id || raw._id || raw.externalId,
+        });
+        return {
+            ...validated,
+            externalId: validated.externalId || validated.id,
+        };
+    });
+
+    const ids = validatedItems.map((c) => c.id);
+    const existingDocs = await Course.find({ _id: anyOf(ids) })
+        .limit(LEARNING_LIMITS.syncMaxCourses)
+        .lean();
+    const existingMap = new Map(existingDocs.map((d) => [d._id, d]));
+
+    const fieldsMatch = (existing, incoming) =>
+        existing &&
+        existing.externalId === incoming.externalId &&
+        existing.source === incoming.source &&
+        existing.title === incoming.title &&
+        existing.provider === incoming.provider &&
+        existing.domain === incoming.domain &&
+        existing.competencyId === incoming.competencyId &&
+        existing.targetLevel === incoming.targetLevel &&
+        existing.durationHours === incoming.durationHours &&
+        existing.rating === incoming.rating &&
+        existing.url === incoming.url &&
+        (existing.thumbnail || "") === (incoming.thumbnail || "") &&
+        existing.description === incoming.description &&
+        JSON.stringify(existing.curriculum || []) ===
+            JSON.stringify(incoming.curriculum || []);
+
+    const operations = [];
+    let unchangedCount = 0;
+
+    for (const c of validatedItems) {
+        const existing = existingMap.get(c.id);
+        if (fieldsMatch(existing, c)) {
+            unchangedCount++;
+            continue;
+        }
+        operations.push({
+            updateOne: {
+                filter: { _id: c.id },
+                update: {
+                    $set: {
+                        externalId: c.externalId,
+                        source: c.source,
+                        title: c.title,
+                        provider: c.provider,
+                        domain: c.domain,
+                        competencyId: c.competencyId,
+                        targetLevel: c.targetLevel,
+                        durationHours: c.durationHours,
+                        rating: c.rating,
+                        url: c.url,
+                        thumbnail: c.thumbnail,
+                        description: c.description,
+                        curriculum: c.curriculum,
+                    },
+                },
+                upsert: true,
+            },
+        });
+    }
+
+    const bulkResult =
+        operations.length > 0
+            ? await Course.bulkWrite(operations, { ordered: false })
+            : { upsertedCount: 0, modifiedCount: 0, matchedCount: 0 };
+
+    return {
+        total: bounded.length,
+        upsertedCount: bulkResult.upsertedCount || 0,
+        modifiedCount: bulkResult.modifiedCount || 0,
+        matchedCount: (bulkResult.matchedCount || 0) + unchangedCount,
+    };
 }
 
 export async function getCourses({
+    source,
     domain,
     competencyId,
     provider,
@@ -40,24 +154,19 @@ export async function getCourses({
         }
     }
     if (!courses || courses.length === 0) {
-        courses = await loadFallbackCourses();
+        const result = await igotAdapter.listCourses({
+            limit: LEARNING_LIMITS.catalogueMax,
+        });
+        courses = result?.items ?? [];
     }
 
-    let filtered = courses.map((c) => ({
-        id: c._id || c.id,
-        title: c.title,
-        provider: c.provider,
-        domain: c.domain,
-        competencyId: c.competencyId,
-        targetLevel: c.targetLevel,
-        durationHours: c.durationHours,
-        rating: c.rating,
-        url: c.url,
-        thumbnail: c.thumbnail,
-        description: c.description,
-        curriculum: c.curriculum,
-    }));
+    let filtered = courses.map(mapCourse);
 
+    if (source) {
+        filtered = filtered.filter(
+            (c) => c.source.toLowerCase() === source.toLowerCase()
+        );
+    }
     if (domain) {
         filtered = filtered.filter(
             (c) => c.domain.toLowerCase() === domain.toLowerCase()
@@ -102,26 +211,12 @@ export async function getCourseById(courseId) {
         }
     }
     if (!course) {
-        const fallbacks = await loadFallbackCourses();
-        course = fallbacks.find((c) => (c._id || c.id) === courseId);
+        course = await igotAdapter.getCourse(courseId);
     }
     if (!course) {
         throw ApiError.notFound(ERROR_CODES.COURSE_NOT_FOUND);
     }
-    return {
-        id: course._id || course.id,
-        title: course.title,
-        provider: course.provider,
-        domain: course.domain,
-        competencyId: course.competencyId,
-        targetLevel: course.targetLevel,
-        durationHours: course.durationHours,
-        rating: course.rating,
-        url: course.url,
-        thumbnail: course.thumbnail,
-        description: course.description,
-        curriculum: course.curriculum,
-    };
+    return mapCourse(course);
 }
 
 export async function enrollInCourse(userId, courseId) {
@@ -138,7 +233,15 @@ export async function enrollInCourse(userId, courseId) {
         { upsert: true, returnDocument: "after" }
     );
 
-    return enrolment;
+    return {
+        id: String(enrolment._id),
+        courseId: enrolment.courseId,
+        status: enrolment.status,
+        progressPercent: enrolment.progressPercent,
+        enrolledAt: enrolment.enrolledAt,
+        completedAt: enrolment.completedAt ?? null,
+        course,
+    };
 }
 
 export async function getUserEnrolments(userId) {
@@ -153,13 +256,31 @@ export async function getUserEnrolments(userId) {
             enrolments = [];
         }
     }
+
+    const courseIds = [...new Set(enrolments.map((e) => e.courseId))];
+    const dbCourses =
+        isDbConnected() && courseIds.length > 0
+            ? await Course.find({ _id: anyOf(courseIds) })
+                  .limit(LEARNING_LIMITS.listMax)
+                  .lean()
+            : [];
+    const courseMap = new Map(dbCourses.map((c) => [c._id, mapCourse(c)]));
+
+    for (const cid of courseIds) {
+        if (!courseMap.has(cid)) {
+            const fallback = await igotAdapter.getCourse(cid);
+            if (fallback) courseMap.set(cid, mapCourse(fallback));
+        }
+    }
+
     return enrolments.map((e) => ({
-        id: e._id || e.id,
+        id: String(e._id || e.id),
         courseId: e.courseId,
         status: e.status,
         progressPercent: e.progressPercent,
         enrolledAt: e.enrolledAt,
-        completedAt: e.completedAt,
+        completedAt: e.completedAt ?? null,
+        course: courseMap.get(e.courseId) ?? null,
     }));
 }
 
@@ -194,4 +315,102 @@ export async function updateEnrolmentProgress(
     }
 
     return enrolment;
+}
+
+/**
+ * Simulates course completion in mock mode (`IGOT_MODE=mock`):
+ * - Returns 404 when running in any mode other than `mock`.
+ * - Enforces ownership scoping (returns 404 if enrolment does not belong to `userId`).
+ * - Sets progressPercent = 100 and status = "completed".
+ * - Records `course_completion` evidence and atomically raises `currentLevel` via MongoDB `$max` (never lowers).
+ * - Returns updated gap summary so recommendations and learning path reflect the change.
+ */
+export async function simulateCourseCompletion(
+    userId,
+    enrolmentOrCourseId,
+    { config = env } = {}
+) {
+    if (config?.igot?.mode !== "mock") {
+        throw ApiError.notFound(
+            ERROR_CODES.NOT_FOUND,
+            "Course completion simulation is only available in mock mode."
+        );
+    }
+
+    const filter = mongoose.Types.ObjectId.isValid(enrolmentOrCourseId)
+        ? { _id: enrolmentOrCourseId, userId }
+        : { courseId: enrolmentOrCourseId, userId };
+
+    const enrolment = await Enrolment.findOne(filter);
+    if (!enrolment) {
+        throw ApiError.notFound(ERROR_CODES.ENROLMENT_NOT_FOUND);
+    }
+
+    const course = await getCourseById(enrolment.courseId);
+
+    enrolment.progressPercent = 100;
+    enrolment.status = "completed";
+    enrolment.completedAt = enrolment.completedAt || new Date();
+    await enrolment.save();
+
+    const now = new Date();
+    const existingComp = await UserCompetency.findOne({
+        userId,
+        competencyId: course.competencyId,
+    })
+        .select("evidence")
+        .lean();
+
+    const alreadyRecorded = existingComp?.evidence?.some(
+        (ev) =>
+            ev.type === "course_completion" && ev.sourceId === String(course.id)
+    );
+
+    const updateDoc = {
+        $max: { currentLevel: course.targetLevel },
+        $set: { lastAssessedAt: now, confidenceScore: 0.9 },
+    };
+
+    if (!alreadyRecorded) {
+        updateDoc.$push = {
+            evidence: {
+                $each: [
+                    {
+                        type: "course_completion",
+                        sourceId: String(course.id),
+                        score: 100,
+                        notes: `Completed ${course.title} (Target Level ${course.targetLevel})`,
+                        earnedAt: now,
+                    },
+                ],
+                $slice: -MAX_EVIDENCE_ENTRIES,
+            },
+        };
+    }
+
+    const updatedComp = await UserCompetency.findOneAndUpdate(
+        { userId, competencyId: course.competencyId },
+        updateDoc,
+        { upsert: true, returnDocument: "after" }
+    ).lean();
+
+    const gapSummary = await calculateGapAnalysis(userId);
+
+    return {
+        enrolment: {
+            id: String(enrolment._id),
+            courseId: enrolment.courseId,
+            status: enrolment.status,
+            progressPercent: enrolment.progressPercent,
+            enrolledAt: enrolment.enrolledAt,
+            completedAt: enrolment.completedAt,
+        },
+        course,
+        updatedCompetency: {
+            competencyId: updatedComp.competencyId,
+            currentLevel: updatedComp.currentLevel,
+            confidenceScore: updatedComp.confidenceScore,
+        },
+        gapSummary,
+    };
 }

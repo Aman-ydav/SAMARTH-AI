@@ -1,9 +1,12 @@
+import crypto from "node:crypto";
 import mongoose from "mongoose";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { ERROR_CODES } from "#constants/errorCodes.js";
+import { runAggregate } from "#db/runAggregate.js";
 import { ApiError } from "#utils/apiError.js";
+import { gte } from "#utils/mongoOps.js";
 import {
     MAX_EVIDENCE_ENTRIES,
     UserCompetency,
@@ -12,6 +15,7 @@ import {
     ASSESSMENT_LIMITS,
     QUIZ_ATTEMPT_LIMIT,
 } from "./assessment.constants.js";
+import { createQuizSchema } from "./assessment.validation.js";
 import { Quiz } from "./quiz.model.js";
 import { QuizAttempt } from "./quizAttempt.model.js";
 
@@ -153,7 +157,7 @@ async function assertWithinAttemptLimit(userId, quizId) {
     const recent = await QuizAttempt.find({
         userId,
         quizId,
-        submittedAt: { $gte: new Date(now - windowMs) },
+        submittedAt: gte(new Date(now - windowMs)),
     })
         .sort({ submittedAt: 1 })
         .limit(maxAttempts)
@@ -284,4 +288,177 @@ export async function getAttemptById(userId, attemptId) {
         throw ApiError.notFound(ERROR_CODES.ATTEMPT_NOT_FOUND);
     }
     return attempt;
+}
+
+/**
+ * Creates and persists a new quiz with Zod-validated, bounded questions.
+ * Correct answers and explanations remain `select: false` in MongoDB and are stripped from the returned record.
+ */
+export async function createQuiz({
+    id,
+    organisationId = null,
+    createdBy = null,
+    title,
+    domain,
+    description,
+    competencyId,
+    level,
+    timeLimitMinutes,
+    passingScorePercent,
+    questions,
+}) {
+    const parsed = createQuizSchema.safeParse({
+        id,
+        organisationId: organisationId ? String(organisationId) : null,
+        createdBy: createdBy ? String(createdBy) : null,
+        title,
+        domain,
+        description,
+        competencyId,
+        level,
+        timeLimitMinutes,
+        passingScorePercent,
+        questions,
+    });
+    if (!parsed.success) {
+        const errors = parsed.error.issues.map((issue) => ({
+            field: issue.path.join(".") || "quiz",
+            message: issue.message,
+            code: issue.code,
+        }));
+        throw ApiError.validation(errors);
+    }
+
+    const input = parsed.data;
+    const quizId =
+        input.id ?? `quiz_${crypto.randomUUID().replace(/-/g, "").slice(0, 12)}`;
+    const normalisedQuestions = input.questions.map((q, idx) => ({
+        id: q.id ?? `q${idx + 1}`,
+        question: q.question,
+        options: q.options,
+        correctOptionIndex: q.correctOptionIndex,
+        explanation: q.explanation,
+    }));
+
+    const created = await Quiz.create({
+        _id: quizId,
+        organisationId: input.organisationId || null,
+        createdBy: input.createdBy || null,
+        title: input.title,
+        domain: input.domain,
+        description: input.description ?? input.title,
+        competencyId: input.competencyId,
+        level: input.level,
+        timeLimitMinutes: input.timeLimitMinutes,
+        passingScorePercent: input.passingScorePercent,
+        questions: normalisedQuestions,
+    });
+
+    // Re-read with default projection so `select: false` fields are never exposed.
+    const safeQuiz = await Quiz.findById(created._id).lean();
+    return {
+        id: safeQuiz._id,
+        organisationId: safeQuiz.organisationId
+            ? String(safeQuiz.organisationId)
+            : null,
+        createdBy: safeQuiz.createdBy ? String(safeQuiz.createdBy) : null,
+        title: safeQuiz.title,
+        domain: safeQuiz.domain,
+        description: safeQuiz.description,
+        competencyId: safeQuiz.competencyId,
+        level: safeQuiz.level,
+        timeLimitMinutes: safeQuiz.timeLimitMinutes,
+        passingScorePercent: safeQuiz.passingScorePercent,
+        questions: safeQuiz.questions.map((q) => ({
+            id: q.id,
+            question: q.question,
+            options: q.options,
+        })),
+        createdAt: safeQuiz.createdAt,
+    };
+}
+
+/**
+ * Aggregates attempt metrics for a quiz scoped by `organisationId`.
+ * Returns 404 QUIZ_NOT_FOUND if the quiz does not exist or belongs to a different organisation.
+ */
+export async function getQuizResultsSummary(quizId, organisationId) {
+    const quiz = await Quiz.findById(quizId)
+        .select("_id organisationId title")
+        .lean();
+    if (!quiz) {
+        throw ApiError.notFound(ERROR_CODES.QUIZ_NOT_FOUND);
+    }
+
+    const expectedOrg = organisationId ? String(organisationId) : null;
+    const quizOrg = quiz.organisationId ? String(quiz.organisationId) : null;
+    if (quizOrg !== expectedOrg) {
+        throw ApiError.notFound(ERROR_CODES.QUIZ_NOT_FOUND);
+    }
+
+    const matchStage = { $match: { quizId: String(quiz._id) } };
+    const sortStage = { $sort: { submittedAt: -1 } };
+    const limitStage = { $limit: ASSESSMENT_LIMITS.resultsSummaryMaxAttempts };
+
+    const [summaryAgg, questionAgg] = await Promise.all([
+        runAggregate(QuizAttempt, [
+            matchStage,
+            sortStage,
+            limitStage,
+            {
+                $group: {
+                    _id: null,
+                    totalAttempts: { $sum: 1 },
+                    passedCount: { $sum: { $cond: ["$passed", 1, 0] } },
+                    averageScore: { $avg: "$scorePercent" },
+                },
+            },
+        ]),
+        runAggregate(QuizAttempt, [
+            matchStage,
+            sortStage,
+            limitStage,
+            { $unwind: "$answers" },
+            {
+                $group: {
+                    _id: "$answers.questionId",
+                    totalAnswered: { $sum: 1 },
+                    correctCount: {
+                        $sum: { $cond: ["$answers.isCorrect", 1, 0] },
+                    },
+                },
+            },
+            { $sort: { _id: 1 } },
+        ]),
+    ]);
+
+    const stats = summaryAgg[0];
+    const totalAttempts = stats?.totalAttempts ?? 0;
+    const passRate =
+        totalAttempts > 0
+            ? Math.round((stats.passedCount / totalAttempts) * 1000) / 10
+            : 0;
+    const averageScore =
+        totalAttempts > 0
+            ? Math.round((stats.averageScore ?? 0) * 10) / 10
+            : 0;
+
+    const perQuestionCorrectRate = questionAgg.map((q) => ({
+        questionId: q._id,
+        totalAnswered: q.totalAnswered,
+        correctCount: q.correctCount,
+        correctRate:
+            q.totalAnswered > 0
+                ? Math.round((q.correctCount / q.totalAnswered) * 1000) / 10
+                : 0,
+    }));
+
+    return {
+        quizId: String(quiz._id),
+        title: quiz.title,
+        totalAttempts,
+        passRate,
+        averageScore,
+        perQuestionCorrectRate,
+    };
 }

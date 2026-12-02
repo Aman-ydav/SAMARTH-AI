@@ -41,3 +41,48 @@ export const submitAttemptBody = z.object({
         .min(1)
         .max(ASSESSMENT_LIMITS.maxAnswers),
 });
+
+const questionInputSchema = z
+    .object({
+        id: slug.optional(),
+        question: z.string().trim().min(1).max(500),
+        options: z
+            .array(z.string().trim().min(1).max(300))
+            .min(2)
+            .max(6),
+        correctOptionIndex: z.number().int().min(0).max(5),
+        explanation: z
+            .string()
+            .trim()
+            .min(1)
+            .max(1000)
+            .optional()
+            .default("Review the official competency guide for details."),
+    })
+    .refine((q) => q.correctOptionIndex < q.options.length, {
+        message: "correctOptionIndex must reference an existing option.",
+        path: ["correctOptionIndex"],
+    });
+
+export const createQuizSchema = z.object({
+    id: slug.optional(),
+    organisationId: z.string().regex(OBJECT_ID_PATTERN).nullable().optional(),
+    createdBy: z.string().regex(OBJECT_ID_PATTERN).nullable().optional(),
+    title: z.string().trim().min(1).max(200),
+    domain: z.string().trim().min(1).max(80).optional().default("General"),
+    description: z.string().trim().min(1).max(1000).optional(),
+    competencyId: slug,
+    level: z.number().int().min(1).max(5),
+    timeLimitMinutes: z.number().int().min(1).max(240).optional().default(15),
+    passingScorePercent: z
+        .number()
+        .int()
+        .min(1)
+        .max(100)
+        .optional()
+        .default(70),
+    questions: z
+        .array(questionInputSchema)
+        .min(1)
+        .max(ASSESSMENT_LIMITS.maxQuestions),
+});

@@ -10,9 +10,11 @@ export const QUIZ_ATTEMPT_LIMIT = Object.freeze({
 export const ASSESSMENT_LIMITS = Object.freeze({
     idMaxLength: 64,
     domainMaxLength: 80,
+    maxQuestions: 100,
     maxAnswers: 100,
     // BE-25: every list is bounded.
     listMax: 100,
+    resultsSummaryMaxAttempts: 5000,
 });
 
 /** Per-user limits. Submitting is the costly call (scoring plus a competency write), so it has the lowest ceiling. */

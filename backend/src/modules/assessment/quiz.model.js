@@ -43,6 +43,16 @@ const questionSchema = new mongoose.Schema(
 const quizSchema = new mongoose.Schema(
     {
         _id: { type: String, required: true, trim: true, maxlength: 64 },
+        organisationId: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "Organisation",
+            default: null,
+        },
+        createdBy: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "User",
+            default: null,
+        },
         title: { type: String, required: true, trim: true, maxlength: 200 },
         domain: { type: String, required: true, trim: true, maxlength: 80 },
         competencyId: {
@@ -72,8 +82,9 @@ const quizSchema = new mongoose.Schema(
     { timestamps: true, collection: "quizzes" }
 );
 
-// serves: the quiz list filtered by competency
+// serves: the quiz list filtered by competency and tenant-scoped lookups
 quizSchema.index({ competencyId: 1 }, { name: "quizzes_competencyId" });
+quizSchema.index({ organisationId: 1 }, { name: "quizzes_organisationId" });
 quizSchema.plugin(toJsonPlugin);
 
 export const Quiz = mongoose.model("Quiz", quizSchema);

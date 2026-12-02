@@ -1,0 +1,2113 @@
+[
+  {
+    "id": "igot_stat_01",
+    "externalId": "igot_stat_01",
+    "title": "Modern Survey Sampling Methods & Weight Calibration",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Statistical",
+    "competencyId": "S02",
+    "targetLevel": 3,
+    "durationHours": 14,
+    "rating": 4.8,
+    "url": "https://igotkarmayogi.gov.in/learn/course/sampling-methods",
+    "thumbnail": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&auto=format&fit=crop&q=80",
+    "description": "Comprehensive course on Stratified Multi-Stage sampling designs, calculating sampling multipliers, handling cluster intraclass correlation, and post-stratification weighting.",
+    "curriculum": [
+      "Probability Sampling Foundations",
+      "Stratification and Allocation Techniques (Neyman & Proportional)",
+      "Multi-stage Cluster Sampling & Design Effects",
+      "Weight Calibration & Non-Response Adjustments"
+    ]
+  },
+  {
+    "id": "igot_stat_02",
+    "externalId": "igot_stat_02",
+    "title": "Comprehensive Survey Questionnaire Design & CAPI Automation",
+    "provider": "NSSTA TPAC",
+    "source": "tpac",
+    "domain": "Statistical",
+    "competencyId": "S01",
+    "targetLevel": 3,
+    "durationHours": 10,
+    "rating": 4.7,
+    "url": "https://igotkarmayogi.gov.in/learn/course/survey-design",
+    "thumbnail": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&auto=format&fit=crop&q=80",
+    "description": "Formulating clear questions, cognitive testing, building validation logic trees for Computer-Assisted Personal Interviewing (CAPI) on mobile tablets.",
+    "curriculum": [
+      "Defining Statistical Concepts & Operational Definitions",
+      "Question Types, Recall Bias and Sensitive Topics",
+      "Logic Rules, Skips and Consistency Validations in CAPI",
+      "Pilot Testing & Field Revisions"
+    ]
+  },
+  {
+    "id": "igot_stat_03",
+    "externalId": "igot_stat_03",
+    "title": "Compilation of Consumer Price Index (CPI) & WPI",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Statistical",
+    "competencyId": "S04",
+    "targetLevel": 2,
+    "durationHours": 8,
+    "rating": 4.6,
+    "url": "https://igotkarmayogi.gov.in/learn/course/price-indices",
+    "thumbnail": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=600&auto=format&fit=crop&q=80",
+    "description": "Step-by-step practical training on Laspeyres price index formulation, geometric mean aggregation, seasonal clothing adjustments, and inflation reporting.",
+    "curriculum": [
+      "Index Numbers Principles and Laspeyres/Paasche Formulations",
+      "Item Basket Selection & Weight Allocation",
+      "Weekly Price Collection and Quotation Scrubbing",
+      "Sub-group and Headline Inflation Index Computation"
+    ]
+  },
+  {
+    "id": "igot_stat_04",
+    "externalId": "igot_stat_04",
+    "title": "Periodic Labour Force Survey (PLFS) Microdata Analysis",
+    "provider": "NSSTA TPAC",
+    "source": "tpac",
+    "domain": "Statistical",
+    "competencyId": "S05",
+    "targetLevel": 3,
+    "durationHours": 16,
+    "rating": 4.9,
+    "url": "https://igotkarmayogi.gov.in/learn/course/plfs-analytics",
+    "thumbnail": "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=600&auto=format&fit=crop&q=80",
+    "description": "Understanding activity statuses (ps+ss vs CWS), unravelling unit-level record layouts, and computing national employment indicators.",
+    "curriculum": [
+      "PLFS Survey Concept, Sampling and Rotation Panel Scheme",
+      "Record Layouts: Household, Person and Activity Schedules",
+      "Calculating LFPR, WPR, and Unemployment Rate",
+      "Formal vs Informal Sector Disaggregation"
+    ]
+  },
+  {
+    "id": "igot_stat_05",
+    "externalId": "igot_stat_05",
+    "title": "System of National Accounts (SNA) & GDP Estimation",
+    "provider": "NSSTA TPAC",
+    "source": "tpac",
+    "domain": "Statistical",
+    "competencyId": "S03",
+    "targetLevel": 4,
+    "durationHours": 20,
+    "rating": 4.9,
+    "url": "https://igotkarmayogi.gov.in/learn/course/national-accounts",
+    "thumbnail": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&auto=format&fit=crop&q=80",
+    "description": "In-depth course on SNA 2008 principles, production boundaries, double deflation methodologies, financial intermediation services (FISIM), and supply-use balancing.",
+    "curriculum": [
+      "SNA 2008 Framework & Sequence of Accounts",
+      "Gross Value Added (GVA) by Sector (Agriculture, Industry, Services)",
+      "Supply and Use Tables (SUT) Construction",
+      "Constant Price Estimation & Deflator Mechanics"
+    ]
+  },
+  {
+    "id": "igot_tech_01",
+    "externalId": "igot_tech_01",
+    "title": "Python for Statistical Officers & Data Wrangling",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Technical",
+    "competencyId": "T01",
+    "targetLevel": 2,
+    "durationHours": 18,
+    "rating": 4.9,
+    "url": "https://igotkarmayogi.gov.in/learn/course/python-statistics",
+    "thumbnail": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&auto=format&fit=crop&q=80",
+    "description": "Hands-on Python training tailored for official statistical offices. Uses Pandas and NumPy to ingest raw ASCII fixed-width survey files and export clean tabular indicators.",
+    "curriculum": [
+      "Python Basics and Environment Setup",
+      "Pandas Series and DataFrames: Filtering, Indexing and Reshaping",
+      "Processing Fixed-Width Survey Raw Files (.txt / .dat)",
+      "Grouping, Aggregation and Exporting Statistical Summaries"
+    ]
+  },
+  {
+    "id": "igot_tech_02",
+    "externalId": "igot_tech_02",
+    "title": "Advanced Data Engineering & Pipeline Automation in Python",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Technical",
+    "competencyId": "T01",
+    "targetLevel": 4,
+    "durationHours": 24,
+    "rating": 4.8,
+    "url": "https://igotkarmayogi.gov.in/learn/course/python-advanced",
+    "thumbnail": "https://images.unsplash.com/photo-1504639725590-34d0984388bd?w=600&auto=format&fit=crop&q=80",
+    "description": "High performance data manipulation with Polars, vectorised data cleaning, automated testing, and CI/CD pipelines for statistical releases.",
+    "curriculum": [
+      "Polars vs Pandas for 10M+ Row Datasets",
+      "Writing Robust Clean Data Transformers",
+      "Automated Quality Check Suites (Great Expectations)",
+      "Orchestration of Monthly Indicator Pipelines"
+    ]
+  },
+  {
+    "id": "igot_tech_03",
+    "externalId": "igot_tech_03",
+    "title": "R for Official Survey Data & Complex Design Analysis",
+    "provider": "NSSTA TPAC",
+    "source": "tpac",
+    "domain": "Technical",
+    "competencyId": "T02",
+    "targetLevel": 3,
+    "durationHours": 15,
+    "rating": 4.8,
+    "url": "https://igotkarmayogi.gov.in/learn/course/r-survey-package",
+    "thumbnail": "https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=600&auto=format&fit=crop&q=80",
+    "description": "Mastering the 'survey' library in R: svydesign specification, computing standard errors with design effects, and generating publication-ready tables with Quarto.",
+    "curriculum": [
+      "Tidyverse for Data Cleaning and Transformation",
+      "Specifying Stratified Multi-Stage svydesign in R",
+      "Subpopulation Estimation and Standard Error Computation",
+      "Reproducible Publishing with Quarto"
+    ]
+  },
+  {
+    "id": "igot_tech_04",
+    "externalId": "igot_tech_04",
+    "title": "SQL for Large Scale Administrative & Survey Registries",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Technical",
+    "competencyId": "T03",
+    "targetLevel": 3,
+    "durationHours": 12,
+    "rating": 4.7,
+    "url": "https://igotkarmayogi.gov.in/learn/course/sql-databases",
+    "thumbnail": "https://images.unsplash.com/photo-1544383835-bda2bc66a55d?w=600&auto=format&fit=crop&q=80",
+    "description": "Relational data extraction, window functions, linking administrative registers (PAN, GSTN, Udyam) with survey frames, and high-performance querying.",
+    "curriculum": [
+      "Relational Joins, Filtering and Aggregation",
+      "Window Functions (PARTITION BY, RANK, LEAD/LAG)",
+      "Fuzzy Record Linkage & Data Reconciliation",
+      "Query Optimisation and Index Tuning"
+    ]
+  },
+  {
+    "id": "igot_tech_05",
+    "externalId": "igot_tech_05",
+    "title": "Statistical Data Visualisation & Dashboard Architecture",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Technical",
+    "competencyId": "T08",
+    "targetLevel": 3,
+    "durationHours": 10,
+    "rating": 4.7,
+    "url": "https://igotkarmayogi.gov.in/learn/course/data-visualisation",
+    "thumbnail": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&auto=format&fit=crop&q=80",
+    "description": "Principles of statistical data presentation, avoiding misleading chart elements, designing accessible public dashboards, and interactive maps.",
+    "curriculum": [
+      "Cognitive Foundations of Visual Perception",
+      "Best Practices in Statistical Chart Selection",
+      "Building Interactive Dashboards (Plotly & Apache Superset)",
+      "Accessibility & Open Dissemination Standards"
+    ]
+  },
+  {
+    "id": "igot_gov_01",
+    "externalId": "igot_gov_01",
+    "title": "Data Governance, Confidentiality & DPDP Act Compliance",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Digital Governance",
+    "competencyId": "D01",
+    "targetLevel": 3,
+    "durationHours": 8,
+    "rating": 4.9,
+    "url": "https://igotkarmayogi.gov.in/learn/course/data-governance",
+    "thumbnail": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&auto=format&fit=crop&q=80",
+    "description": "Fundamental Principles of Official Statistics, statistical disclosure control (SDC), k-anonymity, cell suppression in microdata release, and compliance with the DPDP Act.",
+    "curriculum": [
+      "UN Fundamental Principles of Official Statistics",
+      "Digital Personal Data Protection (DPDP) Act Requirements",
+      "Statistical Disclosure Control (SDC) & Microdata Anonymisation",
+      "Ethical Handling of Sovereign Administrative Data"
+    ]
+  },
+  {
+    "id": "igot_s01_1",
+    "externalId": "igot_s01_1",
+    "title": "Survey Design: Foundational Concepts & Frameworks",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Statistical",
+    "competencyId": "S01",
+    "targetLevel": 1,
+    "durationHours": 4,
+    "rating": 4.3,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_s01_1",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Survey Design (Statistical) aligned to MoSPI competency level 1.",
+    "curriculum": [
+      "Core Concepts in Survey Design",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_s01_2",
+    "externalId": "igot_s01_2",
+    "title": "Survey Design: Applied Field & Survey Protocols",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Statistical",
+    "competencyId": "S01",
+    "targetLevel": 2,
+    "durationHours": 8,
+    "rating": 4.4,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_s01_2",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Survey Design (Statistical) aligned to MoSPI competency level 2.",
+    "curriculum": [
+      "Core Concepts in Survey Design",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_s01_3",
+    "externalId": "igot_s01_3",
+    "title": "Survey Design: Intermediate Standards & Quality Assurance",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Statistical",
+    "competencyId": "S01",
+    "targetLevel": 3,
+    "durationHours": 12,
+    "rating": 4.5,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_s01_3",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Survey Design (Statistical) aligned to MoSPI competency level 3.",
+    "curriculum": [
+      "Core Concepts in Survey Design",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "tpac_s01_4",
+    "externalId": "tpac_s01_4",
+    "title": "Survey Design: Advanced Analytical Modelling",
+    "provider": "NSSTA TPAC",
+    "source": "tpac",
+    "domain": "Statistical",
+    "competencyId": "S01",
+    "targetLevel": 4,
+    "durationHours": 16,
+    "rating": 4.6,
+    "url": "https://igotkarmayogi.gov.in/learn/course/tpac_s01_4",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Survey Design (Statistical) aligned to MoSPI competency level 4.",
+    "curriculum": [
+      "Core Concepts in Survey Design",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_s01_5",
+    "externalId": "igot_s01_5",
+    "title": "Survey Design: Mastery & National Policy Calibration",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Statistical",
+    "competencyId": "S01",
+    "targetLevel": 5,
+    "durationHours": 20,
+    "rating": 4.7,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_s01_5",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Survey Design (Statistical) aligned to MoSPI competency level 5.",
+    "curriculum": [
+      "Core Concepts in Survey Design",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "tpac_s01_6",
+    "externalId": "tpac_s01_6",
+    "title": "Survey Design: NSSTA TPAC Specialised Workshop",
+    "provider": "NSSTA TPAC",
+    "source": "tpac",
+    "domain": "Statistical",
+    "competencyId": "S01",
+    "targetLevel": 3,
+    "durationHours": 10,
+    "rating": 4.8,
+    "url": "https://igotkarmayogi.gov.in/learn/course/tpac_s01_6",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Survey Design (Statistical) aligned to MoSPI competency level 3.",
+    "curriculum": [
+      "Core Concepts in Survey Design",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_s01_7",
+    "externalId": "igot_s01_7",
+    "title": "Survey Design: iGOT Karmayogi Case Study Practicum",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Statistical",
+    "competencyId": "S01",
+    "targetLevel": 2,
+    "durationHours": 6,
+    "rating": 4.9,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_s01_7",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Survey Design (Statistical) aligned to MoSPI competency level 2.",
+    "curriculum": [
+      "Core Concepts in Survey Design",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "tpac_s02_8",
+    "externalId": "tpac_s02_8",
+    "title": "Sampling Methods: Foundational Concepts & Frameworks",
+    "provider": "NSSTA TPAC",
+    "source": "tpac",
+    "domain": "Statistical",
+    "competencyId": "S02",
+    "targetLevel": 1,
+    "durationHours": 4,
+    "rating": 4.2,
+    "url": "https://igotkarmayogi.gov.in/learn/course/tpac_s02_8",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Sampling Methods (Statistical) aligned to MoSPI competency level 1.",
+    "curriculum": [
+      "Core Concepts in Sampling Methods",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_s02_9",
+    "externalId": "igot_s02_9",
+    "title": "Sampling Methods: Applied Field & Survey Protocols",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Statistical",
+    "competencyId": "S02",
+    "targetLevel": 2,
+    "durationHours": 8,
+    "rating": 4.3,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_s02_9",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Sampling Methods (Statistical) aligned to MoSPI competency level 2.",
+    "curriculum": [
+      "Core Concepts in Sampling Methods",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_s02_10",
+    "externalId": "igot_s02_10",
+    "title": "Sampling Methods: Intermediate Standards & Quality Assurance",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Statistical",
+    "competencyId": "S02",
+    "targetLevel": 3,
+    "durationHours": 12,
+    "rating": 4.4,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_s02_10",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Sampling Methods (Statistical) aligned to MoSPI competency level 3.",
+    "curriculum": [
+      "Core Concepts in Sampling Methods",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_s02_11",
+    "externalId": "igot_s02_11",
+    "title": "Sampling Methods: Advanced Analytical Modelling",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Statistical",
+    "competencyId": "S02",
+    "targetLevel": 4,
+    "durationHours": 16,
+    "rating": 4.5,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_s02_11",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Sampling Methods (Statistical) aligned to MoSPI competency level 4.",
+    "curriculum": [
+      "Core Concepts in Sampling Methods",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "tpac_s02_12",
+    "externalId": "tpac_s02_12",
+    "title": "Sampling Methods: Mastery & National Policy Calibration",
+    "provider": "NSSTA TPAC",
+    "source": "tpac",
+    "domain": "Statistical",
+    "competencyId": "S02",
+    "targetLevel": 5,
+    "durationHours": 20,
+    "rating": 4.6,
+    "url": "https://igotkarmayogi.gov.in/learn/course/tpac_s02_12",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Sampling Methods (Statistical) aligned to MoSPI competency level 5.",
+    "curriculum": [
+      "Core Concepts in Sampling Methods",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "tpac_s02_13",
+    "externalId": "tpac_s02_13",
+    "title": "Sampling Methods: NSSTA TPAC Specialised Workshop",
+    "provider": "NSSTA TPAC",
+    "source": "tpac",
+    "domain": "Statistical",
+    "competencyId": "S02",
+    "targetLevel": 3,
+    "durationHours": 10,
+    "rating": 4.7,
+    "url": "https://igotkarmayogi.gov.in/learn/course/tpac_s02_13",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Sampling Methods (Statistical) aligned to MoSPI competency level 3.",
+    "curriculum": [
+      "Core Concepts in Sampling Methods",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_s02_14",
+    "externalId": "igot_s02_14",
+    "title": "Sampling Methods: iGOT Karmayogi Case Study Practicum",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Statistical",
+    "competencyId": "S02",
+    "targetLevel": 2,
+    "durationHours": 6,
+    "rating": 4.8,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_s02_14",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Sampling Methods (Statistical) aligned to MoSPI competency level 2.",
+    "curriculum": [
+      "Core Concepts in Sampling Methods",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_s03_15",
+    "externalId": "igot_s03_15",
+    "title": "National Accounts Statistics: Foundational Concepts & Frameworks",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Statistical",
+    "competencyId": "S03",
+    "targetLevel": 1,
+    "durationHours": 4,
+    "rating": 4.9,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_s03_15",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on National Accounts Statistics (Statistical) aligned to MoSPI competency level 1.",
+    "curriculum": [
+      "Core Concepts in National Accounts Statistics",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "tpac_s03_16",
+    "externalId": "tpac_s03_16",
+    "title": "National Accounts Statistics: Applied Field & Survey Protocols",
+    "provider": "NSSTA TPAC",
+    "source": "tpac",
+    "domain": "Statistical",
+    "competencyId": "S03",
+    "targetLevel": 2,
+    "durationHours": 8,
+    "rating": 4.2,
+    "url": "https://igotkarmayogi.gov.in/learn/course/tpac_s03_16",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on National Accounts Statistics (Statistical) aligned to MoSPI competency level 2.",
+    "curriculum": [
+      "Core Concepts in National Accounts Statistics",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_s03_17",
+    "externalId": "igot_s03_17",
+    "title": "National Accounts Statistics: Intermediate Standards & Quality Assurance",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Statistical",
+    "competencyId": "S03",
+    "targetLevel": 3,
+    "durationHours": 12,
+    "rating": 4.3,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_s03_17",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on National Accounts Statistics (Statistical) aligned to MoSPI competency level 3.",
+    "curriculum": [
+      "Core Concepts in National Accounts Statistics",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_s03_18",
+    "externalId": "igot_s03_18",
+    "title": "National Accounts Statistics: Advanced Analytical Modelling",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Statistical",
+    "competencyId": "S03",
+    "targetLevel": 4,
+    "durationHours": 16,
+    "rating": 4.4,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_s03_18",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on National Accounts Statistics (Statistical) aligned to MoSPI competency level 4.",
+    "curriculum": [
+      "Core Concepts in National Accounts Statistics",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_s03_19",
+    "externalId": "igot_s03_19",
+    "title": "National Accounts Statistics: Mastery & National Policy Calibration",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Statistical",
+    "competencyId": "S03",
+    "targetLevel": 5,
+    "durationHours": 20,
+    "rating": 4.5,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_s03_19",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on National Accounts Statistics (Statistical) aligned to MoSPI competency level 5.",
+    "curriculum": [
+      "Core Concepts in National Accounts Statistics",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "tpac_s03_20",
+    "externalId": "tpac_s03_20",
+    "title": "National Accounts Statistics: NSSTA TPAC Specialised Workshop",
+    "provider": "NSSTA TPAC",
+    "source": "tpac",
+    "domain": "Statistical",
+    "competencyId": "S03",
+    "targetLevel": 3,
+    "durationHours": 10,
+    "rating": 4.6,
+    "url": "https://igotkarmayogi.gov.in/learn/course/tpac_s03_20",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on National Accounts Statistics (Statistical) aligned to MoSPI competency level 3.",
+    "curriculum": [
+      "Core Concepts in National Accounts Statistics",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_s03_21",
+    "externalId": "igot_s03_21",
+    "title": "National Accounts Statistics: iGOT Karmayogi Case Study Practicum",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Statistical",
+    "competencyId": "S03",
+    "targetLevel": 2,
+    "durationHours": 6,
+    "rating": 4.7,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_s03_21",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on National Accounts Statistics (Statistical) aligned to MoSPI competency level 2.",
+    "curriculum": [
+      "Core Concepts in National Accounts Statistics",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_s04_22",
+    "externalId": "igot_s04_22",
+    "title": "Price Statistics (CPI / WPI): Foundational Concepts & Frameworks",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Statistical",
+    "competencyId": "S04",
+    "targetLevel": 1,
+    "durationHours": 4,
+    "rating": 4.8,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_s04_22",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Price Statistics (CPI / WPI) (Statistical) aligned to MoSPI competency level 1.",
+    "curriculum": [
+      "Core Concepts in Price Statistics (CPI / WPI)",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_s04_23",
+    "externalId": "igot_s04_23",
+    "title": "Price Statistics (CPI / WPI): Applied Field & Survey Protocols",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Statistical",
+    "competencyId": "S04",
+    "targetLevel": 2,
+    "durationHours": 8,
+    "rating": 4.9,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_s04_23",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Price Statistics (CPI / WPI) (Statistical) aligned to MoSPI competency level 2.",
+    "curriculum": [
+      "Core Concepts in Price Statistics (CPI / WPI)",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "tpac_s04_24",
+    "externalId": "tpac_s04_24",
+    "title": "Price Statistics (CPI / WPI): Intermediate Standards & Quality Assurance",
+    "provider": "NSSTA TPAC",
+    "source": "tpac",
+    "domain": "Statistical",
+    "competencyId": "S04",
+    "targetLevel": 3,
+    "durationHours": 12,
+    "rating": 4.2,
+    "url": "https://igotkarmayogi.gov.in/learn/course/tpac_s04_24",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Price Statistics (CPI / WPI) (Statistical) aligned to MoSPI competency level 3.",
+    "curriculum": [
+      "Core Concepts in Price Statistics (CPI / WPI)",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_s04_25",
+    "externalId": "igot_s04_25",
+    "title": "Price Statistics (CPI / WPI): Advanced Analytical Modelling",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Statistical",
+    "competencyId": "S04",
+    "targetLevel": 4,
+    "durationHours": 16,
+    "rating": 4.3,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_s04_25",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Price Statistics (CPI / WPI) (Statistical) aligned to MoSPI competency level 4.",
+    "curriculum": [
+      "Core Concepts in Price Statistics (CPI / WPI)",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_s04_26",
+    "externalId": "igot_s04_26",
+    "title": "Price Statistics (CPI / WPI): Mastery & National Policy Calibration",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Statistical",
+    "competencyId": "S04",
+    "targetLevel": 5,
+    "durationHours": 20,
+    "rating": 4.4,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_s04_26",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Price Statistics (CPI / WPI) (Statistical) aligned to MoSPI competency level 5.",
+    "curriculum": [
+      "Core Concepts in Price Statistics (CPI / WPI)",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "tpac_s04_27",
+    "externalId": "tpac_s04_27",
+    "title": "Price Statistics (CPI / WPI): NSSTA TPAC Specialised Workshop",
+    "provider": "NSSTA TPAC",
+    "source": "tpac",
+    "domain": "Statistical",
+    "competencyId": "S04",
+    "targetLevel": 3,
+    "durationHours": 10,
+    "rating": 4.5,
+    "url": "https://igotkarmayogi.gov.in/learn/course/tpac_s04_27",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Price Statistics (CPI / WPI) (Statistical) aligned to MoSPI competency level 3.",
+    "curriculum": [
+      "Core Concepts in Price Statistics (CPI / WPI)",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "tpac_s04_28",
+    "externalId": "tpac_s04_28",
+    "title": "Price Statistics (CPI / WPI): iGOT Karmayogi Case Study Practicum",
+    "provider": "NSSTA TPAC",
+    "source": "tpac",
+    "domain": "Statistical",
+    "competencyId": "S04",
+    "targetLevel": 2,
+    "durationHours": 6,
+    "rating": 4.6,
+    "url": "https://igotkarmayogi.gov.in/learn/course/tpac_s04_28",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Price Statistics (CPI / WPI) (Statistical) aligned to MoSPI competency level 2.",
+    "curriculum": [
+      "Core Concepts in Price Statistics (CPI / WPI)",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_s05_29",
+    "externalId": "igot_s05_29",
+    "title": "Labour & Employment Statistics (PLFS): Foundational Concepts & Frameworks",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Statistical",
+    "competencyId": "S05",
+    "targetLevel": 1,
+    "durationHours": 4,
+    "rating": 4.7,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_s05_29",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Labour & Employment Statistics (PLFS) (Statistical) aligned to MoSPI competency level 1.",
+    "curriculum": [
+      "Core Concepts in Labour & Employment Statistics (PLFS)",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_s05_30",
+    "externalId": "igot_s05_30",
+    "title": "Labour & Employment Statistics (PLFS): Applied Field & Survey Protocols",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Statistical",
+    "competencyId": "S05",
+    "targetLevel": 2,
+    "durationHours": 8,
+    "rating": 4.8,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_s05_30",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Labour & Employment Statistics (PLFS) (Statistical) aligned to MoSPI competency level 2.",
+    "curriculum": [
+      "Core Concepts in Labour & Employment Statistics (PLFS)",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_s05_31",
+    "externalId": "igot_s05_31",
+    "title": "Labour & Employment Statistics (PLFS): Intermediate Standards & Quality Assurance",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Statistical",
+    "competencyId": "S05",
+    "targetLevel": 3,
+    "durationHours": 12,
+    "rating": 4.9,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_s05_31",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Labour & Employment Statistics (PLFS) (Statistical) aligned to MoSPI competency level 3.",
+    "curriculum": [
+      "Core Concepts in Labour & Employment Statistics (PLFS)",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "tpac_s05_32",
+    "externalId": "tpac_s05_32",
+    "title": "Labour & Employment Statistics (PLFS): Advanced Analytical Modelling",
+    "provider": "NSSTA TPAC",
+    "source": "tpac",
+    "domain": "Statistical",
+    "competencyId": "S05",
+    "targetLevel": 4,
+    "durationHours": 16,
+    "rating": 4.2,
+    "url": "https://igotkarmayogi.gov.in/learn/course/tpac_s05_32",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Labour & Employment Statistics (PLFS) (Statistical) aligned to MoSPI competency level 4.",
+    "curriculum": [
+      "Core Concepts in Labour & Employment Statistics (PLFS)",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_s05_33",
+    "externalId": "igot_s05_33",
+    "title": "Labour & Employment Statistics (PLFS): Mastery & National Policy Calibration",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Statistical",
+    "competencyId": "S05",
+    "targetLevel": 5,
+    "durationHours": 20,
+    "rating": 4.3,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_s05_33",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Labour & Employment Statistics (PLFS) (Statistical) aligned to MoSPI competency level 5.",
+    "curriculum": [
+      "Core Concepts in Labour & Employment Statistics (PLFS)",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "tpac_s05_34",
+    "externalId": "tpac_s05_34",
+    "title": "Labour & Employment Statistics (PLFS): NSSTA TPAC Specialised Workshop",
+    "provider": "NSSTA TPAC",
+    "source": "tpac",
+    "domain": "Statistical",
+    "competencyId": "S05",
+    "targetLevel": 3,
+    "durationHours": 10,
+    "rating": 4.4,
+    "url": "https://igotkarmayogi.gov.in/learn/course/tpac_s05_34",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Labour & Employment Statistics (PLFS) (Statistical) aligned to MoSPI competency level 3.",
+    "curriculum": [
+      "Core Concepts in Labour & Employment Statistics (PLFS)",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_s05_35",
+    "externalId": "igot_s05_35",
+    "title": "Labour & Employment Statistics (PLFS): iGOT Karmayogi Case Study Practicum",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Statistical",
+    "competencyId": "S05",
+    "targetLevel": 2,
+    "durationHours": 6,
+    "rating": 4.5,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_s05_35",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Labour & Employment Statistics (PLFS) (Statistical) aligned to MoSPI competency level 2.",
+    "curriculum": [
+      "Core Concepts in Labour & Employment Statistics (PLFS)",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "tpac_s11_36",
+    "externalId": "tpac_s11_36",
+    "title": "Statistical Inference & Estimation: Foundational Concepts & Frameworks",
+    "provider": "NSSTA TPAC",
+    "source": "tpac",
+    "domain": "Statistical",
+    "competencyId": "S11",
+    "targetLevel": 1,
+    "durationHours": 4,
+    "rating": 4.6,
+    "url": "https://igotkarmayogi.gov.in/learn/course/tpac_s11_36",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Statistical Inference & Estimation (Statistical) aligned to MoSPI competency level 1.",
+    "curriculum": [
+      "Core Concepts in Statistical Inference & Estimation",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_s11_37",
+    "externalId": "igot_s11_37",
+    "title": "Statistical Inference & Estimation: Applied Field & Survey Protocols",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Statistical",
+    "competencyId": "S11",
+    "targetLevel": 2,
+    "durationHours": 8,
+    "rating": 4.7,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_s11_37",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Statistical Inference & Estimation (Statistical) aligned to MoSPI competency level 2.",
+    "curriculum": [
+      "Core Concepts in Statistical Inference & Estimation",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_s11_38",
+    "externalId": "igot_s11_38",
+    "title": "Statistical Inference & Estimation: Intermediate Standards & Quality Assurance",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Statistical",
+    "competencyId": "S11",
+    "targetLevel": 3,
+    "durationHours": 12,
+    "rating": 4.8,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_s11_38",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Statistical Inference & Estimation (Statistical) aligned to MoSPI competency level 3.",
+    "curriculum": [
+      "Core Concepts in Statistical Inference & Estimation",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_s11_39",
+    "externalId": "igot_s11_39",
+    "title": "Statistical Inference & Estimation: Advanced Analytical Modelling",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Statistical",
+    "competencyId": "S11",
+    "targetLevel": 4,
+    "durationHours": 16,
+    "rating": 4.9,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_s11_39",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Statistical Inference & Estimation (Statistical) aligned to MoSPI competency level 4.",
+    "curriculum": [
+      "Core Concepts in Statistical Inference & Estimation",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "tpac_s11_40",
+    "externalId": "tpac_s11_40",
+    "title": "Statistical Inference & Estimation: Mastery & National Policy Calibration",
+    "provider": "NSSTA TPAC",
+    "source": "tpac",
+    "domain": "Statistical",
+    "competencyId": "S11",
+    "targetLevel": 5,
+    "durationHours": 20,
+    "rating": 4.2,
+    "url": "https://igotkarmayogi.gov.in/learn/course/tpac_s11_40",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Statistical Inference & Estimation (Statistical) aligned to MoSPI competency level 5.",
+    "curriculum": [
+      "Core Concepts in Statistical Inference & Estimation",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "tpac_s11_41",
+    "externalId": "tpac_s11_41",
+    "title": "Statistical Inference & Estimation: NSSTA TPAC Specialised Workshop",
+    "provider": "NSSTA TPAC",
+    "source": "tpac",
+    "domain": "Statistical",
+    "competencyId": "S11",
+    "targetLevel": 3,
+    "durationHours": 10,
+    "rating": 4.3,
+    "url": "https://igotkarmayogi.gov.in/learn/course/tpac_s11_41",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Statistical Inference & Estimation (Statistical) aligned to MoSPI competency level 3.",
+    "curriculum": [
+      "Core Concepts in Statistical Inference & Estimation",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_s11_42",
+    "externalId": "igot_s11_42",
+    "title": "Statistical Inference & Estimation: iGOT Karmayogi Case Study Practicum",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Statistical",
+    "competencyId": "S11",
+    "targetLevel": 2,
+    "durationHours": 6,
+    "rating": 4.4,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_s11_42",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Statistical Inference & Estimation (Statistical) aligned to MoSPI competency level 2.",
+    "curriculum": [
+      "Core Concepts in Statistical Inference & Estimation",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_s12_43",
+    "externalId": "igot_s12_43",
+    "title": "Time Series & Seasonal Adjustment: Foundational Concepts & Frameworks",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Statistical",
+    "competencyId": "S12",
+    "targetLevel": 1,
+    "durationHours": 4,
+    "rating": 4.5,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_s12_43",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Time Series & Seasonal Adjustment (Statistical) aligned to MoSPI competency level 1.",
+    "curriculum": [
+      "Core Concepts in Time Series & Seasonal Adjustment",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "tpac_s12_44",
+    "externalId": "tpac_s12_44",
+    "title": "Time Series & Seasonal Adjustment: Applied Field & Survey Protocols",
+    "provider": "NSSTA TPAC",
+    "source": "tpac",
+    "domain": "Statistical",
+    "competencyId": "S12",
+    "targetLevel": 2,
+    "durationHours": 8,
+    "rating": 4.6,
+    "url": "https://igotkarmayogi.gov.in/learn/course/tpac_s12_44",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Time Series & Seasonal Adjustment (Statistical) aligned to MoSPI competency level 2.",
+    "curriculum": [
+      "Core Concepts in Time Series & Seasonal Adjustment",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_s12_45",
+    "externalId": "igot_s12_45",
+    "title": "Time Series & Seasonal Adjustment: Intermediate Standards & Quality Assurance",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Statistical",
+    "competencyId": "S12",
+    "targetLevel": 3,
+    "durationHours": 12,
+    "rating": 4.7,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_s12_45",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Time Series & Seasonal Adjustment (Statistical) aligned to MoSPI competency level 3.",
+    "curriculum": [
+      "Core Concepts in Time Series & Seasonal Adjustment",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_s12_46",
+    "externalId": "igot_s12_46",
+    "title": "Time Series & Seasonal Adjustment: Advanced Analytical Modelling",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Statistical",
+    "competencyId": "S12",
+    "targetLevel": 4,
+    "durationHours": 16,
+    "rating": 4.8,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_s12_46",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Time Series & Seasonal Adjustment (Statistical) aligned to MoSPI competency level 4.",
+    "curriculum": [
+      "Core Concepts in Time Series & Seasonal Adjustment",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_s12_47",
+    "externalId": "igot_s12_47",
+    "title": "Time Series & Seasonal Adjustment: Mastery & National Policy Calibration",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Statistical",
+    "competencyId": "S12",
+    "targetLevel": 5,
+    "durationHours": 20,
+    "rating": 4.9,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_s12_47",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Time Series & Seasonal Adjustment (Statistical) aligned to MoSPI competency level 5.",
+    "curriculum": [
+      "Core Concepts in Time Series & Seasonal Adjustment",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "tpac_s12_48",
+    "externalId": "tpac_s12_48",
+    "title": "Time Series & Seasonal Adjustment: NSSTA TPAC Specialised Workshop",
+    "provider": "NSSTA TPAC",
+    "source": "tpac",
+    "domain": "Statistical",
+    "competencyId": "S12",
+    "targetLevel": 3,
+    "durationHours": 10,
+    "rating": 4.2,
+    "url": "https://igotkarmayogi.gov.in/learn/course/tpac_s12_48",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Time Series & Seasonal Adjustment (Statistical) aligned to MoSPI competency level 3.",
+    "curriculum": [
+      "Core Concepts in Time Series & Seasonal Adjustment",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_s12_49",
+    "externalId": "igot_s12_49",
+    "title": "Time Series & Seasonal Adjustment: iGOT Karmayogi Case Study Practicum",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Statistical",
+    "competencyId": "S12",
+    "targetLevel": 2,
+    "durationHours": 6,
+    "rating": 4.3,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_s12_49",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Time Series & Seasonal Adjustment (Statistical) aligned to MoSPI competency level 2.",
+    "curriculum": [
+      "Core Concepts in Time Series & Seasonal Adjustment",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_t01_50",
+    "externalId": "igot_t01_50",
+    "title": "Python for Data Analysis: Foundational Concepts & Frameworks",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Technical",
+    "competencyId": "T01",
+    "targetLevel": 1,
+    "durationHours": 4,
+    "rating": 4.4,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_t01_50",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Python for Data Analysis (Technical) aligned to MoSPI competency level 1.",
+    "curriculum": [
+      "Core Concepts in Python for Data Analysis",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_t01_51",
+    "externalId": "igot_t01_51",
+    "title": "Python for Data Analysis: Applied Field & Survey Protocols",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Technical",
+    "competencyId": "T01",
+    "targetLevel": 2,
+    "durationHours": 8,
+    "rating": 4.5,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_t01_51",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Python for Data Analysis (Technical) aligned to MoSPI competency level 2.",
+    "curriculum": [
+      "Core Concepts in Python for Data Analysis",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "tpac_t01_52",
+    "externalId": "tpac_t01_52",
+    "title": "Python for Data Analysis: Intermediate Standards & Quality Assurance",
+    "provider": "NSSTA TPAC",
+    "source": "tpac",
+    "domain": "Technical",
+    "competencyId": "T01",
+    "targetLevel": 3,
+    "durationHours": 12,
+    "rating": 4.6,
+    "url": "https://igotkarmayogi.gov.in/learn/course/tpac_t01_52",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Python for Data Analysis (Technical) aligned to MoSPI competency level 3.",
+    "curriculum": [
+      "Core Concepts in Python for Data Analysis",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_t01_53",
+    "externalId": "igot_t01_53",
+    "title": "Python for Data Analysis: Advanced Analytical Modelling",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Technical",
+    "competencyId": "T01",
+    "targetLevel": 4,
+    "durationHours": 16,
+    "rating": 4.7,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_t01_53",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Python for Data Analysis (Technical) aligned to MoSPI competency level 4.",
+    "curriculum": [
+      "Core Concepts in Python for Data Analysis",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_t01_54",
+    "externalId": "igot_t01_54",
+    "title": "Python for Data Analysis: Mastery & National Policy Calibration",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Technical",
+    "competencyId": "T01",
+    "targetLevel": 5,
+    "durationHours": 20,
+    "rating": 4.8,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_t01_54",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Python for Data Analysis (Technical) aligned to MoSPI competency level 5.",
+    "curriculum": [
+      "Core Concepts in Python for Data Analysis",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "tpac_t01_55",
+    "externalId": "tpac_t01_55",
+    "title": "Python for Data Analysis: NSSTA TPAC Specialised Workshop",
+    "provider": "NSSTA TPAC",
+    "source": "tpac",
+    "domain": "Technical",
+    "competencyId": "T01",
+    "targetLevel": 3,
+    "durationHours": 10,
+    "rating": 4.9,
+    "url": "https://igotkarmayogi.gov.in/learn/course/tpac_t01_55",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Python for Data Analysis (Technical) aligned to MoSPI competency level 3.",
+    "curriculum": [
+      "Core Concepts in Python for Data Analysis",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "tpac_t01_56",
+    "externalId": "tpac_t01_56",
+    "title": "Python for Data Analysis: iGOT Karmayogi Case Study Practicum",
+    "provider": "NSSTA TPAC",
+    "source": "tpac",
+    "domain": "Technical",
+    "competencyId": "T01",
+    "targetLevel": 2,
+    "durationHours": 6,
+    "rating": 4.2,
+    "url": "https://igotkarmayogi.gov.in/learn/course/tpac_t01_56",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Python for Data Analysis (Technical) aligned to MoSPI competency level 2.",
+    "curriculum": [
+      "Core Concepts in Python for Data Analysis",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_t02_57",
+    "externalId": "igot_t02_57",
+    "title": "R Statistical Computing: Foundational Concepts & Frameworks",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Technical",
+    "competencyId": "T02",
+    "targetLevel": 1,
+    "durationHours": 4,
+    "rating": 4.3,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_t02_57",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on R Statistical Computing (Technical) aligned to MoSPI competency level 1.",
+    "curriculum": [
+      "Core Concepts in R Statistical Computing",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_t02_58",
+    "externalId": "igot_t02_58",
+    "title": "R Statistical Computing: Applied Field & Survey Protocols",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Technical",
+    "competencyId": "T02",
+    "targetLevel": 2,
+    "durationHours": 8,
+    "rating": 4.4,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_t02_58",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on R Statistical Computing (Technical) aligned to MoSPI competency level 2.",
+    "curriculum": [
+      "Core Concepts in R Statistical Computing",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_t02_59",
+    "externalId": "igot_t02_59",
+    "title": "R Statistical Computing: Intermediate Standards & Quality Assurance",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Technical",
+    "competencyId": "T02",
+    "targetLevel": 3,
+    "durationHours": 12,
+    "rating": 4.5,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_t02_59",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on R Statistical Computing (Technical) aligned to MoSPI competency level 3.",
+    "curriculum": [
+      "Core Concepts in R Statistical Computing",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "tpac_t02_60",
+    "externalId": "tpac_t02_60",
+    "title": "R Statistical Computing: Advanced Analytical Modelling",
+    "provider": "NSSTA TPAC",
+    "source": "tpac",
+    "domain": "Technical",
+    "competencyId": "T02",
+    "targetLevel": 4,
+    "durationHours": 16,
+    "rating": 4.6,
+    "url": "https://igotkarmayogi.gov.in/learn/course/tpac_t02_60",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on R Statistical Computing (Technical) aligned to MoSPI competency level 4.",
+    "curriculum": [
+      "Core Concepts in R Statistical Computing",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_t02_61",
+    "externalId": "igot_t02_61",
+    "title": "R Statistical Computing: Mastery & National Policy Calibration",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Technical",
+    "competencyId": "T02",
+    "targetLevel": 5,
+    "durationHours": 20,
+    "rating": 4.7,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_t02_61",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on R Statistical Computing (Technical) aligned to MoSPI competency level 5.",
+    "curriculum": [
+      "Core Concepts in R Statistical Computing",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "tpac_t02_62",
+    "externalId": "tpac_t02_62",
+    "title": "R Statistical Computing: NSSTA TPAC Specialised Workshop",
+    "provider": "NSSTA TPAC",
+    "source": "tpac",
+    "domain": "Technical",
+    "competencyId": "T02",
+    "targetLevel": 3,
+    "durationHours": 10,
+    "rating": 4.8,
+    "url": "https://igotkarmayogi.gov.in/learn/course/tpac_t02_62",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on R Statistical Computing (Technical) aligned to MoSPI competency level 3.",
+    "curriculum": [
+      "Core Concepts in R Statistical Computing",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_t02_63",
+    "externalId": "igot_t02_63",
+    "title": "R Statistical Computing: iGOT Karmayogi Case Study Practicum",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Technical",
+    "competencyId": "T02",
+    "targetLevel": 2,
+    "durationHours": 6,
+    "rating": 4.9,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_t02_63",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on R Statistical Computing (Technical) aligned to MoSPI competency level 2.",
+    "curriculum": [
+      "Core Concepts in R Statistical Computing",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "tpac_t03_64",
+    "externalId": "tpac_t03_64",
+    "title": "SQL & Relational Databases: Foundational Concepts & Frameworks",
+    "provider": "NSSTA TPAC",
+    "source": "tpac",
+    "domain": "Technical",
+    "competencyId": "T03",
+    "targetLevel": 1,
+    "durationHours": 4,
+    "rating": 4.2,
+    "url": "https://igotkarmayogi.gov.in/learn/course/tpac_t03_64",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on SQL & Relational Databases (Technical) aligned to MoSPI competency level 1.",
+    "curriculum": [
+      "Core Concepts in SQL & Relational Databases",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_t03_65",
+    "externalId": "igot_t03_65",
+    "title": "SQL & Relational Databases: Applied Field & Survey Protocols",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Technical",
+    "competencyId": "T03",
+    "targetLevel": 2,
+    "durationHours": 8,
+    "rating": 4.3,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_t03_65",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on SQL & Relational Databases (Technical) aligned to MoSPI competency level 2.",
+    "curriculum": [
+      "Core Concepts in SQL & Relational Databases",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_t03_66",
+    "externalId": "igot_t03_66",
+    "title": "SQL & Relational Databases: Intermediate Standards & Quality Assurance",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Technical",
+    "competencyId": "T03",
+    "targetLevel": 3,
+    "durationHours": 12,
+    "rating": 4.4,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_t03_66",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on SQL & Relational Databases (Technical) aligned to MoSPI competency level 3.",
+    "curriculum": [
+      "Core Concepts in SQL & Relational Databases",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_t03_67",
+    "externalId": "igot_t03_67",
+    "title": "SQL & Relational Databases: Advanced Analytical Modelling",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Technical",
+    "competencyId": "T03",
+    "targetLevel": 4,
+    "durationHours": 16,
+    "rating": 4.5,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_t03_67",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on SQL & Relational Databases (Technical) aligned to MoSPI competency level 4.",
+    "curriculum": [
+      "Core Concepts in SQL & Relational Databases",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "tpac_t03_68",
+    "externalId": "tpac_t03_68",
+    "title": "SQL & Relational Databases: Mastery & National Policy Calibration",
+    "provider": "NSSTA TPAC",
+    "source": "tpac",
+    "domain": "Technical",
+    "competencyId": "T03",
+    "targetLevel": 5,
+    "durationHours": 20,
+    "rating": 4.6,
+    "url": "https://igotkarmayogi.gov.in/learn/course/tpac_t03_68",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on SQL & Relational Databases (Technical) aligned to MoSPI competency level 5.",
+    "curriculum": [
+      "Core Concepts in SQL & Relational Databases",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "tpac_t03_69",
+    "externalId": "tpac_t03_69",
+    "title": "SQL & Relational Databases: NSSTA TPAC Specialised Workshop",
+    "provider": "NSSTA TPAC",
+    "source": "tpac",
+    "domain": "Technical",
+    "competencyId": "T03",
+    "targetLevel": 3,
+    "durationHours": 10,
+    "rating": 4.7,
+    "url": "https://igotkarmayogi.gov.in/learn/course/tpac_t03_69",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on SQL & Relational Databases (Technical) aligned to MoSPI competency level 3.",
+    "curriculum": [
+      "Core Concepts in SQL & Relational Databases",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_t03_70",
+    "externalId": "igot_t03_70",
+    "title": "SQL & Relational Databases: iGOT Karmayogi Case Study Practicum",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Technical",
+    "competencyId": "T03",
+    "targetLevel": 2,
+    "durationHours": 6,
+    "rating": 4.8,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_t03_70",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on SQL & Relational Databases (Technical) aligned to MoSPI competency level 2.",
+    "curriculum": [
+      "Core Concepts in SQL & Relational Databases",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_t08_71",
+    "externalId": "igot_t08_71",
+    "title": "Data Visualisation & Dashboards: Foundational Concepts & Frameworks",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Technical",
+    "competencyId": "T08",
+    "targetLevel": 1,
+    "durationHours": 4,
+    "rating": 4.9,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_t08_71",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Data Visualisation & Dashboards (Technical) aligned to MoSPI competency level 1.",
+    "curriculum": [
+      "Core Concepts in Data Visualisation & Dashboards",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "tpac_t08_72",
+    "externalId": "tpac_t08_72",
+    "title": "Data Visualisation & Dashboards: Applied Field & Survey Protocols",
+    "provider": "NSSTA TPAC",
+    "source": "tpac",
+    "domain": "Technical",
+    "competencyId": "T08",
+    "targetLevel": 2,
+    "durationHours": 8,
+    "rating": 4.2,
+    "url": "https://igotkarmayogi.gov.in/learn/course/tpac_t08_72",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Data Visualisation & Dashboards (Technical) aligned to MoSPI competency level 2.",
+    "curriculum": [
+      "Core Concepts in Data Visualisation & Dashboards",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_t08_73",
+    "externalId": "igot_t08_73",
+    "title": "Data Visualisation & Dashboards: Intermediate Standards & Quality Assurance",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Technical",
+    "competencyId": "T08",
+    "targetLevel": 3,
+    "durationHours": 12,
+    "rating": 4.3,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_t08_73",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Data Visualisation & Dashboards (Technical) aligned to MoSPI competency level 3.",
+    "curriculum": [
+      "Core Concepts in Data Visualisation & Dashboards",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_t08_74",
+    "externalId": "igot_t08_74",
+    "title": "Data Visualisation & Dashboards: Advanced Analytical Modelling",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Technical",
+    "competencyId": "T08",
+    "targetLevel": 4,
+    "durationHours": 16,
+    "rating": 4.4,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_t08_74",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Data Visualisation & Dashboards (Technical) aligned to MoSPI competency level 4.",
+    "curriculum": [
+      "Core Concepts in Data Visualisation & Dashboards",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_t08_75",
+    "externalId": "igot_t08_75",
+    "title": "Data Visualisation & Dashboards: Mastery & National Policy Calibration",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Technical",
+    "competencyId": "T08",
+    "targetLevel": 5,
+    "durationHours": 20,
+    "rating": 4.5,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_t08_75",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Data Visualisation & Dashboards (Technical) aligned to MoSPI competency level 5.",
+    "curriculum": [
+      "Core Concepts in Data Visualisation & Dashboards",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "tpac_t08_76",
+    "externalId": "tpac_t08_76",
+    "title": "Data Visualisation & Dashboards: NSSTA TPAC Specialised Workshop",
+    "provider": "NSSTA TPAC",
+    "source": "tpac",
+    "domain": "Technical",
+    "competencyId": "T08",
+    "targetLevel": 3,
+    "durationHours": 10,
+    "rating": 4.6,
+    "url": "https://igotkarmayogi.gov.in/learn/course/tpac_t08_76",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Data Visualisation & Dashboards (Technical) aligned to MoSPI competency level 3.",
+    "curriculum": [
+      "Core Concepts in Data Visualisation & Dashboards",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_t08_77",
+    "externalId": "igot_t08_77",
+    "title": "Data Visualisation & Dashboards: iGOT Karmayogi Case Study Practicum",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Technical",
+    "competencyId": "T08",
+    "targetLevel": 2,
+    "durationHours": 6,
+    "rating": 4.7,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_t08_77",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Data Visualisation & Dashboards (Technical) aligned to MoSPI competency level 2.",
+    "curriculum": [
+      "Core Concepts in Data Visualisation & Dashboards",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_d01_78",
+    "externalId": "igot_d01_78",
+    "title": "Data Governance & Ethics: Foundational Concepts & Frameworks",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Digital Governance",
+    "competencyId": "D01",
+    "targetLevel": 1,
+    "durationHours": 4,
+    "rating": 4.8,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_d01_78",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Data Governance & Ethics (Digital Governance) aligned to MoSPI competency level 1.",
+    "curriculum": [
+      "Core Concepts in Data Governance & Ethics",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_d01_79",
+    "externalId": "igot_d01_79",
+    "title": "Data Governance & Ethics: Applied Field & Survey Protocols",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Digital Governance",
+    "competencyId": "D01",
+    "targetLevel": 2,
+    "durationHours": 8,
+    "rating": 4.9,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_d01_79",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Data Governance & Ethics (Digital Governance) aligned to MoSPI competency level 2.",
+    "curriculum": [
+      "Core Concepts in Data Governance & Ethics",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "tpac_d01_80",
+    "externalId": "tpac_d01_80",
+    "title": "Data Governance & Ethics: Intermediate Standards & Quality Assurance",
+    "provider": "NSSTA TPAC",
+    "source": "tpac",
+    "domain": "Digital Governance",
+    "competencyId": "D01",
+    "targetLevel": 3,
+    "durationHours": 12,
+    "rating": 4.2,
+    "url": "https://igotkarmayogi.gov.in/learn/course/tpac_d01_80",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Data Governance & Ethics (Digital Governance) aligned to MoSPI competency level 3.",
+    "curriculum": [
+      "Core Concepts in Data Governance & Ethics",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_d01_81",
+    "externalId": "igot_d01_81",
+    "title": "Data Governance & Ethics: Advanced Analytical Modelling",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Digital Governance",
+    "competencyId": "D01",
+    "targetLevel": 4,
+    "durationHours": 16,
+    "rating": 4.3,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_d01_81",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Data Governance & Ethics (Digital Governance) aligned to MoSPI competency level 4.",
+    "curriculum": [
+      "Core Concepts in Data Governance & Ethics",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_d01_82",
+    "externalId": "igot_d01_82",
+    "title": "Data Governance & Ethics: Mastery & National Policy Calibration",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Digital Governance",
+    "competencyId": "D01",
+    "targetLevel": 5,
+    "durationHours": 20,
+    "rating": 4.4,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_d01_82",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Data Governance & Ethics (Digital Governance) aligned to MoSPI competency level 5.",
+    "curriculum": [
+      "Core Concepts in Data Governance & Ethics",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "tpac_d01_83",
+    "externalId": "tpac_d01_83",
+    "title": "Data Governance & Ethics: NSSTA TPAC Specialised Workshop",
+    "provider": "NSSTA TPAC",
+    "source": "tpac",
+    "domain": "Digital Governance",
+    "competencyId": "D01",
+    "targetLevel": 3,
+    "durationHours": 10,
+    "rating": 4.5,
+    "url": "https://igotkarmayogi.gov.in/learn/course/tpac_d01_83",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Data Governance & Ethics (Digital Governance) aligned to MoSPI competency level 3.",
+    "curriculum": [
+      "Core Concepts in Data Governance & Ethics",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "tpac_d01_84",
+    "externalId": "tpac_d01_84",
+    "title": "Data Governance & Ethics: iGOT Karmayogi Case Study Practicum",
+    "provider": "NSSTA TPAC",
+    "source": "tpac",
+    "domain": "Digital Governance",
+    "competencyId": "D01",
+    "targetLevel": 2,
+    "durationHours": 6,
+    "rating": 4.6,
+    "url": "https://igotkarmayogi.gov.in/learn/course/tpac_d01_84",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Data Governance & Ethics (Digital Governance) aligned to MoSPI competency level 2.",
+    "curriculum": [
+      "Core Concepts in Data Governance & Ethics",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_s01_85",
+    "externalId": "igot_s01_85",
+    "title": "Survey Design: Foundational Concepts & Frameworks",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Statistical",
+    "competencyId": "S01",
+    "targetLevel": 1,
+    "durationHours": 4,
+    "rating": 4.7,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_s01_85",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Survey Design (Statistical) aligned to MoSPI competency level 1.",
+    "curriculum": [
+      "Core Concepts in Survey Design",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_s01_86",
+    "externalId": "igot_s01_86",
+    "title": "Survey Design: Applied Field & Survey Protocols",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Statistical",
+    "competencyId": "S01",
+    "targetLevel": 2,
+    "durationHours": 8,
+    "rating": 4.8,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_s01_86",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Survey Design (Statistical) aligned to MoSPI competency level 2.",
+    "curriculum": [
+      "Core Concepts in Survey Design",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_s01_87",
+    "externalId": "igot_s01_87",
+    "title": "Survey Design: Intermediate Standards & Quality Assurance",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Statistical",
+    "competencyId": "S01",
+    "targetLevel": 3,
+    "durationHours": 12,
+    "rating": 4.9,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_s01_87",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Survey Design (Statistical) aligned to MoSPI competency level 3.",
+    "curriculum": [
+      "Core Concepts in Survey Design",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "tpac_s01_88",
+    "externalId": "tpac_s01_88",
+    "title": "Survey Design: Advanced Analytical Modelling",
+    "provider": "NSSTA TPAC",
+    "source": "tpac",
+    "domain": "Statistical",
+    "competencyId": "S01",
+    "targetLevel": 4,
+    "durationHours": 16,
+    "rating": 4.2,
+    "url": "https://igotkarmayogi.gov.in/learn/course/tpac_s01_88",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Survey Design (Statistical) aligned to MoSPI competency level 4.",
+    "curriculum": [
+      "Core Concepts in Survey Design",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_s01_89",
+    "externalId": "igot_s01_89",
+    "title": "Survey Design: Mastery & National Policy Calibration",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Statistical",
+    "competencyId": "S01",
+    "targetLevel": 5,
+    "durationHours": 20,
+    "rating": 4.3,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_s01_89",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Survey Design (Statistical) aligned to MoSPI competency level 5.",
+    "curriculum": [
+      "Core Concepts in Survey Design",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "tpac_s01_90",
+    "externalId": "tpac_s01_90",
+    "title": "Survey Design: NSSTA TPAC Specialised Workshop",
+    "provider": "NSSTA TPAC",
+    "source": "tpac",
+    "domain": "Statistical",
+    "competencyId": "S01",
+    "targetLevel": 3,
+    "durationHours": 10,
+    "rating": 4.4,
+    "url": "https://igotkarmayogi.gov.in/learn/course/tpac_s01_90",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Survey Design (Statistical) aligned to MoSPI competency level 3.",
+    "curriculum": [
+      "Core Concepts in Survey Design",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_s01_91",
+    "externalId": "igot_s01_91",
+    "title": "Survey Design: iGOT Karmayogi Case Study Practicum",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Statistical",
+    "competencyId": "S01",
+    "targetLevel": 2,
+    "durationHours": 6,
+    "rating": 4.5,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_s01_91",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Survey Design (Statistical) aligned to MoSPI competency level 2.",
+    "curriculum": [
+      "Core Concepts in Survey Design",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "tpac_s02_92",
+    "externalId": "tpac_s02_92",
+    "title": "Sampling Methods: Foundational Concepts & Frameworks",
+    "provider": "NSSTA TPAC",
+    "source": "tpac",
+    "domain": "Statistical",
+    "competencyId": "S02",
+    "targetLevel": 1,
+    "durationHours": 4,
+    "rating": 4.6,
+    "url": "https://igotkarmayogi.gov.in/learn/course/tpac_s02_92",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Sampling Methods (Statistical) aligned to MoSPI competency level 1.",
+    "curriculum": [
+      "Core Concepts in Sampling Methods",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_s02_93",
+    "externalId": "igot_s02_93",
+    "title": "Sampling Methods: Applied Field & Survey Protocols",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Statistical",
+    "competencyId": "S02",
+    "targetLevel": 2,
+    "durationHours": 8,
+    "rating": 4.7,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_s02_93",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Sampling Methods (Statistical) aligned to MoSPI competency level 2.",
+    "curriculum": [
+      "Core Concepts in Sampling Methods",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  },
+  {
+    "id": "igot_s02_94",
+    "externalId": "igot_s02_94",
+    "title": "Sampling Methods: Intermediate Standards & Quality Assurance",
+    "provider": "iGOT Karmayogi",
+    "source": "igot",
+    "domain": "Statistical",
+    "competencyId": "S02",
+    "targetLevel": 3,
+    "durationHours": 12,
+    "rating": 4.8,
+    "url": "https://igotkarmayogi.gov.in/learn/course/igot_s02_94",
+    "thumbnail": "",
+    "description": "Structured capacity-building course on Sampling Methods (Statistical) aligned to MoSPI competency level 3.",
+    "curriculum": [
+      "Core Concepts in Sampling Methods",
+      "Official Statistical Standards and Guidelines",
+      "Practical Exercise and Case Evaluation"
+    ]
+  }
+]

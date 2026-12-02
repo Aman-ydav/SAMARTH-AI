@@ -11,13 +11,13 @@ const targetRoleOf = (req) =>
     req.validated.query.targetRole ?? DEFAULT_TARGET_ROLE;
 
 export const listCourses = asyncHandler(async (req, res) => {
-    const { domain, competencyId, provider, search, ...paging } =
+    const { source, domain, competencyId, provider, search, ...paging } =
         req.validated.query;
     const { page, limit, skip } = parsePagination(paging, {
         maxLimit: LEARNING_LIMITS.listMax,
     });
     const { items, total } = await learningService.listCourses(
-        { domain, competencyId, provider, search },
+        { source, domain, competencyId, provider, search },
         { skip, limit }
     );
     return ApiResponse.ok(
@@ -73,5 +73,25 @@ export const updateProgress = asyncHandler(async (req, res) => {
     return ApiResponse.ok(
         { enrolment: updated },
         "Enrolment progress updated"
+    ).send(res);
+});
+
+export const syncCatalogue = asyncHandler(async (_req, res) => {
+    const summary = await learningService.syncCourseCatalogue();
+    return ApiResponse.accepted(
+        summary,
+        "Course catalogue sync completed"
+    ).send(res);
+});
+
+export const simulateCompletion = asyncHandler(async (req, res) => {
+    const result = await learningService.simulateCourseCompletion(
+        userIdOf(req),
+        req.validated.params.id,
+        { config: req.deps?.config }
+    );
+    return ApiResponse.ok(
+        result,
+        "Course completion simulated and competency updated"
     ).send(res);
 });

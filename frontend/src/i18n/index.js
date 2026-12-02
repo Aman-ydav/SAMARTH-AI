@@ -20,6 +20,7 @@ export const NAMESPACES = Object.freeze([
     "admin",
     "notifications",
     "help",
+    "learning",
 ]);
 export const DEFAULT_NAMESPACE = "common";
 const BUNDLED_NAMESPACES = [
