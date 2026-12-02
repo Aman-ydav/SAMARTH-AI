@@ -22,6 +22,7 @@ import { createAdminRouter } from "#modules/admin/index.js";
 import { createAssessmentRouter } from "#modules/assessment/index.js";
 import { createAuditRouter } from "#modules/audit/index.js";
 import { createAuthRouter } from "#modules/auth/index.js";
+import { createCertificatesRouter } from "#modules/certificates/index.js";
 import { createCompetencyRouter } from "#modules/competency/index.js";
 import { createJobsRouter } from "#modules/jobs/index.js";
 import { createLearningRouter } from "#modules/learning/index.js";
@@ -50,6 +51,7 @@ function mountModules(api, deps) {
     api.use("/me/notifications", createNotificationsRouter(deps));
     api.use("/competencies", createCompetencyRouter(deps));
     api.use("/learning", createLearningRouter(deps));
+    api.use("/certificates", createCertificatesRouter(deps));
     api.use("/assessment", createAssessmentRouter(deps));
     api.use("/organisations", createOrganisationRouter(deps));
     // Serves /media/* and /me/avatar, so it is mounted at "/" and declares absolute paths (see media.routes.js).

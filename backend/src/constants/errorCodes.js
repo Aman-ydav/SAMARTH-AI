@@ -70,6 +70,7 @@ const CATALOG = {
     ROLE_NOT_FOUND: [404, "The role profile was not found."],
     COURSE_NOT_FOUND: [404, "The course was not found."],
     ENROLMENT_NOT_FOUND: [404, "The enrolment was not found."],
+    CERTIFICATE_NOT_FOUND: [404, "The certificate was not found."],
     // 409
     CONFLICT: [
         409,

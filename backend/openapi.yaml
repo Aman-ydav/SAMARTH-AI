@@ -23,6 +23,7 @@ tags:
     - name: Admin
     - name: Jobs
     - name: Notifications
+    - name: Certificates
     - name: Audit
     - name: Learning
 security: []
@@ -2884,6 +2885,130 @@ paths:
                 "403":
                     $ref: "#/components/responses/Error403"
                     description: "Codes: CSRF_INVALID, MUST_CHANGE_PASSWORD."
+    /certificates/verify/{code}:
+        get:
+            tags:
+                - Certificates
+            operationId: verifyCertificate
+            summary: Public certificate verification
+            description: No session needed. Returns only the learner name, course title, issue date and status (valid or revoked). Rate limited per IP.
+            security: []
+            parameters:
+                - name: code
+                  in: path
+                  required: true
+                  schema:
+                      type: string
+                      pattern: "^[A-Za-z0-9-]{8,64}$"
+            responses:
+                "200":
+                    description: The certificate
+                    headers:
+                        X-Request-Id:
+                            $ref: "#/components/headers/RequestId"
+                    content:
+                        application/json:
+                            schema:
+                                allOf:
+                                    - $ref: "#/components/schemas/SuccessEnvelope"
+                                    - type: object
+                                      properties:
+                                          statusCode:
+                                              const: 200
+                                          data:
+                                              type: object
+                                              additionalProperties: false
+                                              properties:
+                                                  certificate:
+                                                      type: object
+                                                      additionalProperties: false
+                                                      required:
+                                                          - code
+                                                          - learnerName
+                                                          - courseTitle
+                                                          - issuedAt
+                                                          - status
+                                                      properties:
+                                                          code:
+                                                              type: string
+                                                          learnerName:
+                                                              type: string
+                                                          courseTitle:
+                                                              type: string
+                                                          issuedAt:
+                                                              type: string
+                                                              format: date-time
+                                                          status:
+                                                              enum:
+                                                                  - valid
+                                                                  - revoked
+                "400":
+                    $ref: "#/components/responses/Error400"
+                    description: "Codes: VALIDATION_ERROR."
+                "404":
+                    $ref: "#/components/responses/Error404"
+                    description: "Codes: CERTIFICATE_NOT_FOUND."
+                "429":
+                    $ref: "#/components/responses/Error429"
+                    description: "Codes: RATE_LIMITED."
+    /certificates/me:
+        get:
+            tags:
+                - Certificates
+            operationId: listMyCertificates
+            summary: The signed-in user's certificates
+            security:
+                - accessCookie: []
+            responses:
+                "200":
+                    description: Certificates, newest first
+                    headers:
+                        X-Request-Id:
+                            $ref: "#/components/headers/RequestId"
+                    content:
+                        application/json:
+                            schema:
+                                allOf:
+                                    - $ref: "#/components/schemas/SuccessEnvelope"
+                                    - type: object
+                                      properties:
+                                          statusCode:
+                                              const: 200
+                                          data:
+                                              type: object
+                                              additionalProperties: false
+                                              properties:
+                                                  certificates:
+                                                      type: array
+                                                      items:
+                                                          type: object
+                                                          required:
+                                                              - id
+                                                              - code
+                                                              - courseId
+                                                              - courseTitle
+                                                              - issuedAt
+                                                              - revoked
+                                                          properties:
+                                                              id:
+                                                                  type: string
+                                                              code:
+                                                                  type: string
+                                                              courseId:
+                                                                  type: string
+                                                              courseTitle:
+                                                                  type: string
+                                                              issuedAt:
+                                                                  type: string
+                                                                  format: date-time
+                                                              revoked:
+                                                                  type: boolean
+                "401":
+                    $ref: "#/components/responses/Error401"
+                    description: "Codes: AUTH_REQUIRED, TOKEN_EXPIRED, TOKEN_INVALID, SESSION_REVOKED."
+                "429":
+                    $ref: "#/components/responses/Error429"
+                    description: "Codes: RATE_LIMITED."
     /me/notifications/unread-count:
         get:
             tags:

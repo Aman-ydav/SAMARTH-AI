@@ -118,10 +118,30 @@
         },
         "verifyCertificate": {
             "title": "Verify a certificate",
-            "body": "Public certificate verification is planned for a later milestone. Once it is built, anyone will be able to check a SAMARTH AI certificate code here without signing in.",
-            "status": "Planned",
-            "codeLabel": "Code entered",
-            "note": "This is a prototype. No certificates are issued yet.",
+            "checking": "Checking this certificate code.",
+            "valid": {
+                "title": "Certificate verified",
+                "body": "This certificate was issued by SAMARTH AI.",
+                "status": "Valid"
+            },
+            "revoked": {
+                "title": "Certificate revoked",
+                "body": "This certificate was issued but is no longer valid.",
+                "status": "Revoked"
+            },
+            "notFound": {
+                "title": "Certificate not found",
+                "body": "We could not find a certificate with this code. Check the code and try again."
+            },
+            "error": {
+                "title": "Could not check this certificate",
+                "body": "Something went wrong while checking. Please try again."
+            },
+            "learner": "Awarded to",
+            "course": "Course",
+            "issued": "Issued on",
+            "codeLabel": "Code",
+            "retry": "Try again",
             "primary": "Go to home",
             "secondary": "About SAMARTH AI"
         }
