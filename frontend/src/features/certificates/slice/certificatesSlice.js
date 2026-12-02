@@ -20,7 +20,24 @@ export const verifyCertificate = createAsyncThunk(
     }
 );
 
+/** The signed-in learner's own certificates; refetched on each visit. */
+export const fetchMyCertificates = createAsyncThunk(
+    "certificates/fetchMyCertificates",
+    async (_arg, { signal, rejectWithValue }) => {
+        try {
+            return await certificatesApi.listMyCertificates({ signal });
+        } catch (error) {
+            return rejectWithValue(toApiError(error));
+        }
+    },
+    {
+        condition: (_arg, { getState }) =>
+            getState().certificates.mine.status !== STATUS.LOADING,
+    }
+);
+
 export const certificatesInitialState = {
+    mine: { status: STATUS.IDLE, error: null, items: [] },
     status: STATUS.IDLE,
     error: null,
     code: null,
@@ -51,9 +68,29 @@ const certificatesSlice = createSlice({
                 if (action.meta.arg !== state.code) return;
                 state.status = STATUS.FAILED;
                 state.error = action.payload ?? toApiError(action.error);
+            })
+            .addCase(fetchMyCertificates.pending, (state) => {
+                state.mine.status = STATUS.LOADING;
+                state.mine.error = null;
+            })
+            .addCase(fetchMyCertificates.fulfilled, (state, { payload }) => {
+                state.mine = {
+                    status: STATUS.SUCCEEDED,
+                    error: null,
+                    items: payload,
+                };
+            })
+            .addCase(fetchMyCertificates.rejected, (state, action) => {
+                if (action.meta.aborted) {
+                    state.mine.status = STATUS.IDLE;
+                    return;
+                }
+                state.mine.status = STATUS.FAILED;
+                state.mine.error = action.payload ?? toApiError(action.error);
             });
     },
 });
 
 export const certificatesReducer = certificatesSlice.reducer;
 export const selectCertificateLookup = (state) => state.certificates;
+export const selectMyCertificates = (state) => state.certificates.mine;

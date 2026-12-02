@@ -59,6 +59,7 @@ const ROWS = [
         "learn",
     ],
     ["path", PATHS.path, "RouteIcon", [LEARNER], "learn"],
+    ["certificates", PATHS.certificates, "CertificateIcon", [LEARNER], "learn"],
     ["quizzes", PATHS.quizzes, "QuizIcon", [LEARNER], "learn"],
     ["labs", PATHS.labs, "LabIcon", [LEARNER], "learn"],
     ["tutor", PATHS.chat, "ChatIcon", [LEARNER], "learn"],
