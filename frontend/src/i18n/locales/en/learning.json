@@ -1,4 +1,15 @@
 {
+  "certificates": {
+    "title": "My certificates",
+    "subtitle": "Certificates you earned by completing courses. Share the code so anyone can verify it.",
+    "empty": "You have not earned a certificate yet. Complete a course to get one.",
+    "explore": "Explore Catalogue",
+    "valid": "Valid",
+    "revoked": "Revoked",
+    "issued": "Issued on {{date}}",
+    "code": "Certificate code",
+    "verify": "Open verification page"
+  },
   "title": "Learning & Development",
   "courses": {
     "title": "Course Catalogue",

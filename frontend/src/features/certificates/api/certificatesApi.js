@@ -9,3 +9,9 @@ export async function verifyCertificate(code, { signal } = {}) {
     const certificate = data?.certificate;
     return certificate && typeof certificate === "object" ? certificate : null;
 }
+
+/** `GET /certificates/me` answers `data.certificates`, newest first; an empty list when absent. */
+export async function listMyCertificates({ signal } = {}) {
+    const { data } = await apiClient.get("/certificates/me", { signal });
+    return Array.isArray(data?.certificates) ? data.certificates : [];
+}

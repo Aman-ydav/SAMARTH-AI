@@ -111,6 +111,8 @@ export const lazyCourseDetail = () =>
     import("@/features/learning/pages/CourseDetailPage.jsx").then(toRoute);
 export const lazyEnrolments = () =>
     import("@/features/learning/pages/EnrolmentsPage.jsx").then(toRoute);
+export const lazyCertificates = () =>
+    import("@/features/certificates/pages/CertificatesPage.jsx").then(toRoute);
 export const lazyLearningPath = () =>
     import("@/features/learning/pages/LearningPathPage.jsx").then(toRoute);
 export const lazyHelp = () =>
