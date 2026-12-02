@@ -22419,6 +22419,86 @@
               }
             }
           ]
+        },
+        {
+          "name": "GET /admin/organisation - no cookie is AUTH_REQUIRED",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}{{apiPrefix}}/admin/organisation"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const sai = eval(pm.collectionVariables.get(\"saiLib\"))(pm);",
+                  "(async () => {",
+                  "if (sai.skipUnlessLocal()) return;",
+                  "await sai.forgetSession();",
+                  "})().catch((e) => pm.test(\"pre-request script failed: \" + e.message, () => { throw e; }));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const sai = eval(pm.collectionVariables.get(\"saiLib\"))(pm);",
+                  "sai.fail(401, \"AUTH_REQUIRED\", { noFieldErrors: true });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PATCH /admin/organisation/settings - no cookie is AUTH_REQUIRED",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{apiPrefix}}/admin/organisation/settings",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"settings\": {\"allowGoogleLogin\": true}, \"expectedVersion\": 0}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const sai = eval(pm.collectionVariables.get(\"saiLib\"))(pm);",
+                  "(async () => {",
+                  "if (sai.skipUnlessLocal()) return;",
+                  "await sai.forgetSession();",
+                  "})().catch((e) => pm.test(\"pre-request script failed: \" + e.message, () => { throw e; }));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const sai = eval(pm.collectionVariables.get(\"saiLib\"))(pm);",
+                  "sai.fail(401, \"AUTH_REQUIRED\", { noFieldErrors: true });"
+                ]
+              }
+            }
+          ]
         }
       ]
     },

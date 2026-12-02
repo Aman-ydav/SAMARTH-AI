@@ -68,6 +68,17 @@ export const updateOrganisationBody = z
         { message: "At least one field must be updated" }
     );
 
+/** `PATCH /admin/organisation/settings`: only the settings, at least one of them, with the version being edited. */
+export const updateOrganisationSettingsBody = z
+    .object({
+        settings: partialSettings.refine(
+            (value) => Object.keys(value).length > 0,
+            { message: "At least one setting must be updated" }
+        ),
+        expectedVersion: z.number().int().min(0),
+    })
+    .strict();
+
 export const listOrganisationsQuery = z.object({
     ...paginationQueryShape,
     status: z.enum(["active", "inactive"]).optional(),

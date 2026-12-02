@@ -10,6 +10,9 @@ import { hasControlCharacters } from "#utils/strings.js";
 import { ASSIGNABLE_ROLES, SEARCH_MAX_LENGTH } from "./admin.constants.js";
 
 // Request schemas for /admin (BE-23). validate() makes them strict, so `orgId`, `invitedBy`, `status` or `tokenId` in a body are refused.
+
+/** Routes that take no query string: any key is a 400. */
+export const emptyQuery = z.object({});
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const OBJECT_ID_PATTERN = /^[a-f0-9]{24}$/i;
 

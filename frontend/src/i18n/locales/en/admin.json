@@ -8,6 +8,22 @@
         "previous": "Previous page",
         "next": "Next page"
     },
+    "settings": {
+        "title": "Organisation settings",
+        "subtitle": "Sign-up rules for {{name}}. Changes apply to new registrations and sign-ins.",
+        "selfRegistration": "Allow self-registration",
+        "selfRegistrationHint": "Let people create an account without an invitation.",
+        "emailVerification": "Require email verification",
+        "emailVerificationHint": "New accounts must confirm their email address before signing in.",
+        "googleLogin": "Allow Google sign-in",
+        "googleLoginHint": "Let people sign in with their Google account.",
+        "domains": "Allowed email domains",
+        "domainsHint": "One domain per line, for example example.gov.in. Leave empty to allow any domain. Up to {{max}} domains.",
+        "domainsPlaceholder": "example.gov.in",
+        "domainsInvalid": "Enter valid domain names only, with no duplicates and at most {{max}} in total.",
+        "save": "Save settings",
+        "saved": "Settings saved."
+    },
     "invites": {
         "title": "Team invitations",
         "subtitleAdmin": "Invite trainers to your organisation and keep track of every invitation.",

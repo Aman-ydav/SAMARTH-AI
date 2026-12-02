@@ -6,6 +6,7 @@ import { logger } from "#utils/logger.js";
 import { attachDeps } from "#utils/requestContext.js";
 import { ADMIN_LIMITS } from "./admin.constants.js";
 import { createInviteRoutes } from "./adminInvites.routes.js";
+import { createOrganisationSettingsRoutes } from "./adminOrganisation.routes.js";
 import { createUserRoutes } from "./adminUsers.routes.js";
 
 // All admin limits are per signed-in user, so they are never relaxed by RATE_LIMIT_IP_MULTIPLIER (R10).
@@ -33,11 +34,13 @@ export function createAdminRouter({
             read: byUser(ADMIN_LIMITS.read),
             invitesWrite: byUser(ADMIN_LIMITS.invitesWrite),
             usersWrite: byUser(ADMIN_LIMITS.usersWrite),
+            organisationWrite: byUser(ADMIN_LIMITS.organisationWrite),
         }),
     };
     const router = Router();
     router.use(attachDeps(deps));
     router.use(createInviteRoutes(deps));
     router.use(createUserRoutes(deps));
+    router.use(createOrganisationSettingsRoutes(deps));
     return router;
 }
