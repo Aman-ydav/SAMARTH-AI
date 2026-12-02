@@ -2077,6 +2077,145 @@ paths:
                 "429":
                     $ref: "#/components/responses/Error429"
                     description: "Codes: RATE_LIMITED."
+    /admin/organisation:
+        get:
+            tags:
+                - Admin
+            operationId: getOwnOrganisation
+            summary: The signed-in admin's own organisation
+            description: The organisation comes from the session, never from the request. Admins and platform admins only; learners and trainers get 403.
+            security: *a8
+            responses:
+                "200":
+                    description: The organisation with its settings and version
+                    headers:
+                        X-Request-Id:
+                            $ref: "#/components/headers/RequestId"
+                    content:
+                        application/json:
+                            schema:
+                                allOf:
+                                    - $ref: "#/components/schemas/SuccessEnvelope"
+                                    - type: object
+                                      properties:
+                                          statusCode:
+                                              const: 200
+                                          data:
+                                              type: object
+                                              properties:
+                                                  organisation:
+                                                      type: object
+                                                      properties:
+                                                          id:
+                                                              type: string
+                                                          name:
+                                                              type: string
+                                                          code:
+                                                              type: string
+                                                          version:
+                                                              type: integer
+                                                          settings:
+                                                              type: object
+                                                              properties:
+                                                                  allowSelfRegistration:
+                                                                      type: boolean
+                                                                  allowedEmailDomains:
+                                                                      type: array
+                                                                      maxItems: 20
+                                                                      items:
+                                                                          type: string
+                                                                  requireEmailVerification:
+                                                                      type: boolean
+                                                                  allowGoogleLogin:
+                                                                      type: boolean
+                "400":
+                    $ref: "#/components/responses/Error400"
+                    description: "Codes: VALIDATION_ERROR."
+                "401":
+                    $ref: "#/components/responses/Error401"
+                    description: "Codes: AUTH_REQUIRED, TOKEN_EXPIRED, TOKEN_INVALID, SESSION_REVOKED."
+                "403":
+                    $ref: "#/components/responses/Error403"
+                    description: "Codes: FORBIDDEN."
+                "404":
+                    $ref: "#/components/responses/Error404"
+                    description: "Codes: NOT_FOUND."
+                "429":
+                    $ref: "#/components/responses/Error429"
+                    description: "Codes: RATE_LIMITED."
+    /admin/organisation/settings:
+        patch:
+            tags:
+                - Admin
+            operationId: updateOwnOrganisationSettings
+            summary: Change the sign-up settings of the admin's own organisation
+            description: Partial update of the settings with the version being edited (optimistic concurrency). Unknown fields are a 400, a stale version is a 409. The change is audited. 30 per hour per user.
+            security: *a8
+            parameters:
+                - *a1
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            additionalProperties: false
+                            required:
+                                - settings
+                                - expectedVersion
+                            properties:
+                                expectedVersion:
+                                    type: integer
+                                    minimum: 0
+                                settings:
+                                    type: object
+                                    additionalProperties: false
+                                    minProperties: 1
+                                    properties:
+                                        allowSelfRegistration:
+                                            type: boolean
+                                        allowedEmailDomains:
+                                            type: array
+                                            maxItems: 20
+                                            items:
+                                                type: string
+                                        requireEmailVerification:
+                                            type: boolean
+                                        allowGoogleLogin:
+                                            type: boolean
+            responses:
+                "200":
+                    description: The updated organisation
+                    headers:
+                        X-Request-Id:
+                            $ref: "#/components/headers/RequestId"
+                    content:
+                        application/json:
+                            schema:
+                                allOf:
+                                    - $ref: "#/components/schemas/SuccessEnvelope"
+                                    - type: object
+                                      properties:
+                                          statusCode:
+                                              const: 200
+                "400":
+                    $ref: "#/components/responses/Error400"
+                    description: "Codes: VALIDATION_ERROR."
+                "401":
+                    $ref: "#/components/responses/Error401"
+                    description: "Codes: AUTH_REQUIRED, TOKEN_EXPIRED, TOKEN_INVALID, SESSION_REVOKED."
+                "403":
+                    $ref: "#/components/responses/Error403"
+                    description: "Codes: FORBIDDEN, CSRF_INVALID."
+                "404":
+                    $ref: "#/components/responses/Error404"
+                    description: "Codes: NOT_FOUND."
+                "409":
+                    $ref: "#/components/responses/Error409"
+                    description: "Codes: CONFLICT."
+                "429":
+                    $ref: "#/components/responses/Error429"
+                    description: "Codes: RATE_LIMITED."
     /admin/users:
         get:
             tags:

@@ -9,6 +9,11 @@ export const ADMIN_LIMITS = Object.freeze({
     read: { name: "admin-read", windowMs: 15 * MINUTE_MS, limit: 300 },
     invitesWrite: { name: "admin-invites-write", windowMs: HOUR_MS, limit: 30 },
     usersWrite: { name: "admin-users-write", windowMs: HOUR_MS, limit: 60 },
+    organisationWrite: {
+        name: "admin-organisation-write",
+        windowMs: HOUR_MS,
+        limit: 30,
+    },
 });
 
 /** Roles that may open any `/admin` route at all. Learners and trainers get 403. */

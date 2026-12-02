@@ -14,6 +14,7 @@ import {
     invitesReducer,
 } from "@/features/admin";
 import { certificatesReducer } from "@/features/certificates/slice/certificatesSlice";
+import { organisationSettingsReducer } from "@/features/admin/slice/organisationSettingsSlice";
 import { competencyProfileReducer } from "@/features/competencies/slice/competencyProfileSlice";
 import { dashboardReducer } from "@/features/dashboard/slice/dashboardSlice";
 import { learningReducer } from "@/features/learning";
@@ -37,6 +38,7 @@ const appReducer = combineReducers({
     dashboard: dashboardReducer,
     learning: learningReducer,
     notifications: notificationsReducer,
+    organisationSettings: organisationSettingsReducer,
     notificationPreferences: notificationPreferencesReducer,
     onboarding: onboardingReducer,
     quiz: quizReducer,

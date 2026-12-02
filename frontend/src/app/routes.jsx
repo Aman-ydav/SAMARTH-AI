@@ -63,6 +63,7 @@ import {
     lazyOnboarding,
     lazyAdminAudit,
     lazyAdminInvites,
+    lazyAdminSettings,
     lazyAdminUsers,
     lazyOrganisations,
 } from "@/app/lazyPages";
@@ -190,7 +191,7 @@ const adminRoutes = [
     soon(PATHS.adminDepartments, "nav:sidebar.departments"),
     route(PATHS.adminAudit, lazyAdminAudit, "nav:sidebar.audit"),
     soon(PATHS.adminIntegrations, "nav:sidebar.integrations"),
-    soon(PATHS.adminSettings, "nav:sidebar.adminSettings"),
+    route(PATHS.adminSettings, lazyAdminSettings, "nav:sidebar.adminSettings"),
 ];
 
 const superadminRoutes = [

@@ -1,6 +1,7 @@
 export { createOrganisationRouter } from "./organisation.routes.js";
 export { ORGANISATION_LIMITS } from "./organisation.constants.js";
 export { Organisation } from "./organisation.model.js";
+export { updateOrganisationSettingsBody } from "./organisation.validation.js";
 export {
     assertGoogleLoginAllowed,
     assertOrganisationActive,
