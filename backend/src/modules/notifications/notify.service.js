@@ -3,6 +3,7 @@ import { ApiError } from "#utils/apiError.js";
 import { addMs } from "#utils/dates.js";
 import { toObjectId } from "#utils/mongo.js";
 import { anyOf } from "#utils/mongoOps.js";
+import { wantsInApp } from "./notificationPreferences.service.js";
 import { Notification } from "./notification.model.js";
 import { NOTIFICATION_LIMITS } from "./notifications.constants.js";
 
@@ -91,6 +92,9 @@ async function insertDeduplicated(doc) {
  */
 export async function notify(input, { now = new Date() } = {}) {
     const doc = buildDocument(input, now);
+    // Opted out (all in-app, or this type): nothing is stored and the caller gets a clear "skipped" answer.
+    if (!(await wantsInApp({ userId: doc.userId, orgId: doc.orgId, type: doc.type })))
+        return { id: null, created: false, skipped: true };
     if (doc.dedupeKey === undefined) {
         const row = await Notification.create(doc);
         await trimToCap(doc.userId);

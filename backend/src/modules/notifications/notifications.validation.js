@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { NOTIFICATION_TYPE_LIST } from "#constants/notificationTypes.js";
 import { paginationQueryShape } from "#utils/pagination.js";
 
 const OBJECT_ID_PATTERN = /^[a-f0-9]{24}$/i;
@@ -11,6 +12,13 @@ export const notificationIdParams = z.object({
 export const listNotificationsQuery = z.object({
     ...paginationQueryShape,
     unread: z.enum(["true", "false"]).optional(),
+});
+
+/** `PUT /me/notifications/preferences`: all three settings, strict; unknown notification types are refused. */
+export const preferencesBody = z.strictObject({
+    inApp: z.boolean(),
+    email: z.boolean(),
+    mutedTypes: z.array(z.enum(NOTIFICATION_TYPE_LIST)).max(20),
 });
 
 export const emptyQuery = z.object({});

@@ -42,6 +42,7 @@ import {
     lazyProfile,
     lazySecurity,
     lazySessions,
+    lazySettingsNotifications,
     lazyLabs,
     lazyDashboard,
     lazyGaps,
@@ -161,7 +162,11 @@ const learnerRoutes = [
     acct(PATHS.settingsProfile, lazyProfile, "settings.profile"),
     acct(PATHS.settingsSecurity, lazySecurity, "settings.security"),
     acct(PATHS.settingsSessions, lazySessions, "settings.sessions"),
-    soon(PATHS.settingsNotifications, "nav:sidebar.settings"),
+    acct(
+        PATHS.settingsNotifications,
+        lazySettingsNotifications,
+        "settings.notifications"
+    ),
     soon(PATHS.settingsLanguage, "nav:sidebar.settings"),
 ];
 
