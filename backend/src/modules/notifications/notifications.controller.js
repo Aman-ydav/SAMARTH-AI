@@ -1,5 +1,6 @@
 import { ApiResponse } from "#utils/apiResponse.js";
 import { asyncHandler } from "#utils/asyncHandler.js";
+import * as preferences from "./notificationPreferences.service.js";
 import * as notifications from "./notifications.service.js";
 
 /** Who is asking comes from the verified session, never from the request body or query (EDGE-22). */
@@ -41,4 +42,22 @@ export const dismissNotificationHandler = asyncHandler(async (req, res) => {
         id: req.validated.params.id,
     });
     return ApiResponse.noContent().send(res);
+});
+
+export const getPreferencesHandler = asyncHandler(async (req, res) => {
+    const data = await preferences.getPreferences(whoIs(req));
+    return ApiResponse.ok({ preferences: data }, "Notification preferences").send(
+        res
+    );
+});
+
+export const updatePreferencesHandler = asyncHandler(async (req, res) => {
+    const data = await preferences.updatePreferences({
+        ...whoIs(req),
+        input: req.validated.body,
+    });
+    return ApiResponse.ok(
+        { preferences: data },
+        "Notification preferences updated"
+    ).send(res);
 });

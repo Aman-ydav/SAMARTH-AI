@@ -7,6 +7,7 @@ import {
     USER_STATUS_LIST,
     USER_STATUSES,
 } from "#constants/statuses.js";
+import { NOTIFICATION_TYPE_LIST } from "#constants/notificationTypes.js";
 import { ROLE_LIST, ROLES } from "#constants/roles.js";
 import { softDeletePlugin } from "#db/softDeletePlugin.js";
 import { toJsonPlugin } from "#db/toJsonPlugin.js";
@@ -42,6 +43,20 @@ const avatarSchema = new mongoose.Schema(
     },
     // Embedded value object: it changes only together with the user document, so it keeps no timestamps of its own.
     { _id: false, timestamps: { createdAt: false, updatedAt: false } }
+);
+
+// What the user wants to receive. Defaults keep everything on; `mutedTypes` silences single notification types.
+const notificationPreferencesSchema = new mongoose.Schema(
+    {
+        inApp: { type: Boolean, default: true },
+        email: { type: Boolean, default: true },
+        mutedTypes: {
+            type: [{ type: String, enum: NOTIFICATION_TYPE_LIST }],
+            default: [],
+            validate: maxItems(20, "MUTED_TYPES_TOO_LONG"),
+        },
+    },
+    { _id: false }
 );
 
 const userSchema = new mongoose.Schema(
@@ -133,6 +148,10 @@ const userSchema = new mongoose.Schema(
         },
         targetRole: { type: String, trim: true, maxlength: 100 },
         onboardingCompletedAt: { type: Date, default: null },
+        notificationPreferences: {
+            type: notificationPreferencesSchema,
+            default: () => ({}),
+        },
         termsAcceptedAt: { type: Date },
         policyVersion: { type: String, trim: true, maxlength: 20 },
         deactivatedAt: { type: Date, default: null },

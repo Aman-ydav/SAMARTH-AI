@@ -18276,6 +18276,194 @@
               }
             }
           ]
+        },
+        {
+          "name": "GET /me/notifications/preferences - no cookie is AUTH_REQUIRED",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{apiPrefix}}/me/notifications/preferences"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const sai = eval(pm.collectionVariables.get(\"saiLib\"))(pm);",
+                  "sai.fail(401, \"AUTH_REQUIRED\", { noFieldErrors: true });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /me/notifications/preferences - defaults to everything on",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{apiPrefix}}/me/notifications/preferences"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const sai = eval(pm.collectionVariables.get(\"saiLib\"))(pm);",
+                  "sai.ok(200, \"Notification preferences\");",
+                  "pm.test(\"has the three settings\", () => { const p = sai.body().data.preferences; pm.expect(p.inApp).to.be.a(\"boolean\"); pm.expect(p.email).to.be.a(\"boolean\"); pm.expect(p.mutedTypes).to.be.an(\"array\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /me/notifications/preferences - saves the settings",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{apiPrefix}}/me/notifications/preferences",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inApp\": true,\n  \"email\": false,\n  \"mutedTypes\": [\n    \"job.completed\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const sai = eval(pm.collectionVariables.get(\"saiLib\"))(pm);",
+                  "sai.ok(200, \"Notification preferences updated\");",
+                  "pm.test(\"saved\", () => { const p = sai.body().data.preferences; pm.expect(p.email).to.eql(false); pm.expect(p.mutedTypes).to.eql([\"job.completed\"]); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /me/notifications/preferences - unknown type is refused",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{apiPrefix}}/me/notifications/preferences",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inApp\": true,\n  \"email\": false,\n  \"mutedTypes\": [\n    \"nope\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const sai = eval(pm.collectionVariables.get(\"saiLib\"))(pm);",
+                  "sai.fail(400, \"VALIDATION_ERROR\", { fields: [\"mutedTypes.0\"] });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /me/notifications/preferences - missing fields",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{apiPrefix}}/me/notifications/preferences",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inApp\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const sai = eval(pm.collectionVariables.get(\"saiLib\"))(pm);",
+                  "sai.fail(400, \"VALIDATION_ERROR\", { fields: [\"email\", \"mutedTypes\"] });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /me/notifications/preferences - unknown field is refused",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{apiPrefix}}/me/notifications/preferences",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inApp\": true,\n  \"email\": false,\n  \"mutedTypes\": [\n    \"job.completed\"\n  ],\n  \"role\": \"admin\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const sai = eval(pm.collectionVariables.get(\"saiLib\"))(pm);",
+                  "sai.fail(400, \"VALIDATION_ERROR\", { fields: [\"role\"] });"
+                ]
+              }
+            }
+          ]
         }
       ]
     },

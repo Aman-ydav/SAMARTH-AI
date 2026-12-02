@@ -97,6 +97,10 @@ export const lazyQuizAttempt = () =>
     import("@/features/quiz/pages/QuizAttemptPage.jsx").then(toRoute);
 export const lazyQuizResult = () =>
     import("@/features/quiz/pages/QuizResultPage.jsx").then(toRoute);
+export const lazySettingsNotifications = () =>
+    import("@/features/notifications/pages/SettingsNotificationsPage.jsx").then(
+        toRoute
+    );
 export const lazyRecommendations = () =>
     import("@/features/learning/pages/RecommendationsPage.jsx").then(toRoute);
 export const lazyCourses = () =>

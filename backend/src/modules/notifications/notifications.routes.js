@@ -7,10 +7,12 @@ import { createLimiter } from "#middlewares/rateLimit.js";
 import { validate } from "#middlewares/validate.js";
 import {
     dismissNotificationHandler,
+    getPreferencesHandler,
     getUnreadCountHandler,
     listNotificationsHandler,
     markAllReadHandler,
     markReadHandler,
+    updatePreferencesHandler,
 } from "./notifications.controller.js";
 import { NOTIFICATION_RATE_LIMITS } from "./notifications.constants.js";
 import {
@@ -18,6 +20,7 @@ import {
     emptyQuery,
     listNotificationsQuery,
     notificationIdParams,
+    preferencesBody,
 } from "./notifications.validation.js";
 
 /** Per-user limits keyed by the signed-in user, never multiplied in tests (R10). */
@@ -61,6 +64,22 @@ export function createNotificationsRouter({ config = env } = {}) {
         countLimit,
         validate({ query: emptyQuery }),
         getUnreadCountHandler
+    );
+    router.get(
+        "/preferences",
+        authenticate,
+        anyRole,
+        readLimit,
+        validate({ query: emptyQuery }),
+        getPreferencesHandler
+    );
+    router.put(
+        "/preferences",
+        authenticate,
+        anyRole,
+        writeLimit,
+        validate({ body: preferencesBody }),
+        updatePreferencesHandler
     );
     router.post(
         "/read-all",

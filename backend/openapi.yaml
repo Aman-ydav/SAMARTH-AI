@@ -2740,6 +2740,150 @@ paths:
                     $ref: "#/components/responses/Error403"
                 "429":
                     $ref: "#/components/responses/Error429"
+    /me/notifications/preferences:
+        get:
+            tags:
+                - Notifications
+            operationId: getNotificationPreferences
+            summary: The signed-in user's notification preferences
+            security: *a8
+            parameters:
+                - *a1
+            responses:
+                "200":
+                    description: Preferences
+                    headers:
+                        X-Request-Id:
+                            $ref: "#/components/headers/RequestId"
+                    content:
+                        application/json:
+                            schema:
+                                allOf:
+                                    - $ref: "#/components/schemas/SuccessEnvelope"
+                                    - type: object
+                                      properties:
+                                          statusCode:
+                                              const: 200
+                                          data:
+                                              type: object
+                                              additionalProperties: false
+                                              properties:
+                                                  preferences:
+                                                      type: object
+                                                      additionalProperties: false
+                                                      required:
+                                                          - inApp
+                                                          - email
+                                                          - mutedTypes
+                                                      properties:
+                                                          inApp:
+                                                              type: boolean
+                                                          email:
+                                                              type: boolean
+                                                          mutedTypes:
+                                                              type: array
+                                                              maxItems: 20
+                                                              items:
+                                                                  enum:
+                                                                      - job.completed
+                                                                      - job.failed
+                "400":
+                    $ref: "#/components/responses/Error400"
+                    description: "Codes: VALIDATION_ERROR."
+                "401":
+                    $ref: "#/components/responses/Error401"
+                    description: "Codes: AUTH_REQUIRED, TOKEN_EXPIRED, TOKEN_INVALID, SESSION_REVOKED."
+                "404":
+                    $ref: "#/components/responses/Error404"
+                    description: "Codes: NOT_FOUND."
+                "429":
+                    $ref: "#/components/responses/Error429"
+                    description: "Codes: RATE_LIMITED."
+        put:
+            tags:
+                - Notifications
+            operationId: updateNotificationPreferences
+            summary: Replace the notification preferences
+            description: Sets in-app and email delivery and the list of muted notification types. Muted types and the in-app switch stop new in-app notifications from being created.
+            security: *a8
+            parameters:
+                - *a1
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            additionalProperties: false
+                            required:
+                                - inApp
+                                - email
+                                - mutedTypes
+                            properties:
+                                inApp:
+                                    type: boolean
+                                email:
+                                    type: boolean
+                                mutedTypes:
+                                    type: array
+                                    maxItems: 20
+                                    items:
+                                        enum:
+                                            - job.completed
+                                            - job.failed
+            responses:
+                "200":
+                    description: Preferences updated
+                    headers:
+                        X-Request-Id:
+                            $ref: "#/components/headers/RequestId"
+                    content:
+                        application/json:
+                            schema:
+                                allOf:
+                                    - $ref: "#/components/schemas/SuccessEnvelope"
+                                    - type: object
+                                      properties:
+                                          statusCode:
+                                              const: 200
+                                          data:
+                                              type: object
+                                              additionalProperties: false
+                                              properties:
+                                                  preferences:
+                                                      type: object
+                                                      additionalProperties: false
+                                                      required:
+                                                          - inApp
+                                                          - email
+                                                          - mutedTypes
+                                                      properties:
+                                                          inApp:
+                                                              type: boolean
+                                                          email:
+                                                              type: boolean
+                                                          mutedTypes:
+                                                              type: array
+                                                              maxItems: 20
+                                                              items:
+                                                                  enum:
+                                                                      - job.completed
+                                                                      - job.failed
+                "400":
+                    $ref: "#/components/responses/Error400"
+                    description: "Codes: VALIDATION_ERROR."
+                "401":
+                    $ref: "#/components/responses/Error401"
+                    description: "Codes: AUTH_REQUIRED, TOKEN_EXPIRED, TOKEN_INVALID, SESSION_REVOKED."
+                "404":
+                    $ref: "#/components/responses/Error404"
+                    description: "Codes: NOT_FOUND."
+                "429":
+                    $ref: "#/components/responses/Error429"
+                    description: "Codes: RATE_LIMITED."
+                "403":
+                    $ref: "#/components/responses/Error403"
+                    description: "Codes: CSRF_INVALID, MUST_CHANGE_PASSWORD."
     /me/notifications/unread-count:
         get:
             tags:
