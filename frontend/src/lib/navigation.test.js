@@ -67,10 +67,40 @@ describe("planned flags", () => {
             (entry) => entry.id
         );
         expect(ready.sort()).toEqual([
+            "adminSettings",
+            "audit",
+            "certificates",
+            "competencies",
             "dashboard",
+            "gaps",
             "invites",
+            "notifications",
+            "organisations",
+            "path",
+            "quizzes",
+            "recommendations",
             "settings",
             "users",
+        ]);
+    });
+
+    it("keeps destinations that still render a placeholder marked as planned", () => {
+        const planned = NAV_ITEMS.filter((entry) => entry.planned).map(
+            (entry) => entry.id
+        );
+        expect(planned.sort()).toEqual([
+            "adminOverview",
+            "analytics",
+            "content",
+            "departments",
+            "framework",
+            "generate",
+            "integrations",
+            "labs",
+            "review",
+            "system",
+            "trainerQuizzes",
+            "tutor",
         ]);
     });
 });

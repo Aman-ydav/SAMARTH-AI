@@ -62,6 +62,7 @@ export const HELP_SECTIONS = Object.freeze([
             {
                 titleKey: "topics.quizzes.title",
                 bodyKey: "topics.quizzes.body",
+                to: PATHS.quizzes,
             },
             {
                 titleKey: "topics.tutor.title",

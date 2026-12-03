@@ -53,7 +53,7 @@ describe("DashboardPage", () => {
         ).toBeInTheDocument();
     });
 
-    it("suggests the learner's next areas, marked as coming soon, with real links", () => {
+    it("suggests the learner's next areas, none marked as coming soon, with real links", () => {
         render({ role: "learner" });
         const section = screen.getByRole("region", { name: "What comes next" });
         const cards = within(section).getAllByRole("heading", { level: 3 });
@@ -63,7 +63,8 @@ describe("DashboardPage", () => {
             "Recommendations",
             "Learning path",
         ]);
-        expect(within(section).getAllByText("Coming soon")).toHaveLength(4);
+        expect(within(section).queryByText("Coming soon")).toBeNull();
+        expect(within(section).queryByText(/the rest are planned/)).toBeNull();
         expect(
             within(section).getByRole("link", { name: "Open Skill gaps" })
         ).toHaveAttribute("href", "/gaps");

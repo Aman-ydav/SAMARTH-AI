@@ -61,9 +61,11 @@ export default function DashboardPage() {
                         >
                             {t("dashboard.nextSteps")}
                         </h2>
-                        <p className="text-sm text-muted-foreground">
-                            {t("dashboard.nextStepsHint")}
-                        </p>
+                        {steps.some((entry) => entry.planned) ? (
+                            <p className="text-sm text-muted-foreground">
+                                {t("dashboard.nextStepsHint")}
+                            </p>
+                        ) : null}
                     </div>
                     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                         {steps.map((entry) => (
