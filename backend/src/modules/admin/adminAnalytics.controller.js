@@ -1,7 +1,7 @@
 import mongoose from "mongoose";
 import { ApiResponse } from "#utils/apiResponse.js";
 import { asyncHandler } from "#utils/asyncHandler.js";
-import * as analyticsService from "./analytics.service.js";
+import * as analyticsService from "#modules/analytics/analytics.service.js";
 
 const organisationIdOf = (req) => new mongoose.Types.ObjectId(req.auth.orgId);
 

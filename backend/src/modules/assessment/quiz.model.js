@@ -10,6 +10,7 @@ const MAX_OPTIONS = 6;
 const questionSchema = new mongoose.Schema(
     {
         id: { type: String, required: true, trim: true, maxlength: 64 },
+        isDemo: { type: Boolean, default: false, select: false },
         question: { type: String, required: true, trim: true, maxlength: 500 },
         options: {
             type: [
@@ -43,7 +44,7 @@ const questionSchema = new mongoose.Schema(
 const quizSchema = new mongoose.Schema(
     {
         _id: { type: String, required: true, trim: true, maxlength: 64 },
-        isDemo: { type: Boolean, default: false },
+        isDemo: { type: Boolean, default: false, select: false },
         organisationId: {
             type: mongoose.Schema.Types.ObjectId,
             ref: "Organisation",

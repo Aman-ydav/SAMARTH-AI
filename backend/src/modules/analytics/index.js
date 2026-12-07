@@ -1,1 +1,14 @@
-export { createAnalyticsRoutes } from "./analytics.routes.js";
+export {
+    getDepartments,
+    getEffectiveness,
+    getHeatmap,
+    getSummary,
+    getTopGaps,
+} from "./analytics.service.js";
+export {
+    buildDepartmentsPipeline,
+    buildEffectivenessPipeline,
+    buildHeatmapPipeline,
+    buildSummaryPipeline,
+    buildTopGapsPipeline,
+} from "./pipelines/analytics.pipelines.js";

@@ -6,7 +6,7 @@ import {
     buildHeatmapPipeline,
     buildSummaryPipeline,
     buildTopGapsPipeline,
-} from "./index.js";
+} from "./analytics.pipelines.js";
 
 const orgId = "demo-org-id";
 const now = new Date("2026-12-01T00:00:00.000Z");

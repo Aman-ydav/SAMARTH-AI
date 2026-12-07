@@ -65,7 +65,7 @@ const userSchema = new mongoose.Schema(
             type: mongoose.Schema.Types.ObjectId,
             required: requiredCode("ORG_REQUIRED"),
         },
-        isDemo: { type: Boolean, default: false },
+        isDemo: { type: Boolean, default: false, select: false },
         email: {
             type: String,
             required: requiredCode("EMAIL_REQUIRED"),

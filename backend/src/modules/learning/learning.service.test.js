@@ -6,7 +6,10 @@ import {
     expect,
     it,
 } from "vitest";
-import { newObjectId } from "#tests/factories/user.factory.js";
+import {
+    createUser,
+    newObjectId,
+} from "#tests/factories/user.factory.js";
 import {
     resetAuthDb,
     startAuthDb,
@@ -69,6 +72,7 @@ describe("Learning Service", () => {
     it("simulateCourseCompletion raises competency level via $max and returns updated gap summary", async () => {
         await syncCourseCatalogue();
         const userId = newObjectId();
+        await createUser({ _id: userId, passwordHash: null });
 
         // Learner starts at level 1 on S02
         await UserCompetency.create({
@@ -112,6 +116,7 @@ describe("Learning Service", () => {
     it("simulateCourseCompletion never lowers an already higher competency level ($max)", async () => {
         await syncCourseCatalogue();
         const userId = newObjectId();
+        await createUser({ _id: userId, passwordHash: null });
 
         // Learner already has Level 5 in S02
         await UserCompetency.create({
@@ -138,6 +143,7 @@ describe("Learning Service", () => {
     it("simulateCourseCompletion is idempotent when invoked repeatedly", async () => {
         await syncCourseCatalogue();
         const userId = newObjectId();
+        await createUser({ _id: userId, passwordHash: null });
         const enrolment = await enrollInCourse(userId, "igot_stat_01");
 
         await simulateCourseCompletion(userId, enrolment.id, {

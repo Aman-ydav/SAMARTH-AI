@@ -55,6 +55,17 @@ describe("demo analytics seed", () => {
         expect(await Enrolment.countDocuments({ isDemo: true })).toBe(480);
         expect(await QuizAttempt.countDocuments({ isDemo: true })).toBe(480);
 
+        const demoQuiz = await Quiz.findOne({ isDemo: true })
+            .select("+isDemo +questions.isDemo")
+            .lean();
+        const demoAttempt = await QuizAttempt.findOne({ isDemo: true })
+            .select("+isDemo +answers.isDemo")
+            .lean();
+        expect(demoQuiz.questions.every((question) => question.isDemo)).toBe(
+            true
+        );
+        expect(demoAttempt.answers.every((answer) => answer.isDemo)).toBe(true);
+
         const demoUser = await User.findOne({ isDemo: true })
             .select("+passwordHash")
             .lean();
@@ -66,7 +77,9 @@ describe("demo analytics seed", () => {
         expect(
             await User.distinct("department", { isDemo: true })
         ).toHaveLength(5);
-        const userComp = await UserCompetency.findOne({ isDemo: true }).lean();
+        const userComp = await UserCompetency.findOne({ isDemo: true })
+            .select("+isDemo +evidence.isDemo")
+            .lean();
         expect(userComp.evidence.length).toBeGreaterThan(1);
         expect(userComp.evidence.every((item) => item.isDemo)).toBe(true);
         expect(
@@ -111,7 +124,9 @@ describe("demo analytics seed", () => {
         await expect(seed({ log, config: testConfig })).rejects.toThrow(
             "already in use"
         );
-        const unchanged = await Organisation.findById(existing._id).lean();
+        const unchanged = await Organisation.findById(existing._id)
+            .select("+isDemo")
+            .lean();
         expect(unchanged.isDemo).toBe(false);
         expect(await User.countDocuments({ isDemo: true })).toBe(0);
     });
