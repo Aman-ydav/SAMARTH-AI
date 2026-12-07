@@ -22,7 +22,10 @@ const LOWER_NAMES = /^(?:email|\w*Email|slug|\w*Slug|nameKey|code|username)$/;
 const timestamps = {
   id: 'schema-has-timestamps', ruleIds: ['DB-06'], severity: 'error', globs: MODELS,
   desc: 'every Schema needs timestamps',
-  run: (f) => schemaCalls(f).filter((c) => !/timestamps\s*:\s*(?:true|\{)/.test(c.body)).map((c) => ({ line: c.line, message: 'Schema without timestamps: true (or { createdAt: true, updatedAt: false })' })),
+  run: (f) => schemaCalls(f)
+    .filter((c) => !/timestamps\s*:\s*(?:true|\{)/.test(c.body))
+    .filter((c) => !/,\s*\{\s*[^{}]*\b_id\s*:\s*false\b[^{}]*\}\s*\)\s*$/.test(c.body))
+    .map((c) => ({ line: c.line, message: 'Schema without timestamps: true (or { createdAt: true, updatedAt: false })' })),
 };
 
 const strings = {
