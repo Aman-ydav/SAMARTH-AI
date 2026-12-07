@@ -18469,7 +18469,7 @@
     },
     {
       "name": "Admin - invites and users",
-      "description": "R68: invitations (create, list, revoke, resend) and user management (list, suspend or reactivate, change role). A platform admin invites trainers and admins, an admin invites trainers only, nobody else invites; trainers and admins exist only through invitations. Needs the seeded platform admin and org admin (test:api creates both).",
+      "description": "R68: invitations (create, list, revoke, resend) and user management (list, suspend or reactivate, change role). A platform admin invites trainers and admins, an admin invites trainers only, nobody else invites; trainers and admins exist only through invitations. Needs the seeded platform admin and org admin (test:api creates both). Analytics includes heatmap, top gaps, KPI summary, training effectiveness and department readiness.",
       "item": [
         {
           "name": "GET /admin/users - no cookie is AUTH_REQUIRED",
@@ -22495,6 +22495,106 @@
                 "exec": [
                   "const sai = eval(pm.collectionVariables.get(\"saiLib\"))(pm);",
                   "sai.fail(401, \"AUTH_REQUIRED\", { noFieldErrors: true });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /admin/analytics/heatmap",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}{{apiPrefix}}/admin/analytics/heatmap"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Success envelope\", () => pm.expect(pm.response.json().data).to.be.an(\"object\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /admin/analytics/top-gaps",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}{{apiPrefix}}/admin/analytics/top-gaps"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Success envelope\", () => pm.expect(pm.response.json().data).to.be.an(\"object\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /admin/analytics/summary",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}{{apiPrefix}}/admin/analytics/summary"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Success envelope\", () => pm.expect(pm.response.json().data).to.be.an(\"object\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /admin/analytics/effectiveness",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}{{apiPrefix}}/admin/analytics/effectiveness"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Success envelope\", () => pm.expect(pm.response.json().data).to.be.an(\"object\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /admin/analytics/departments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}{{apiPrefix}}/admin/analytics/departments"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Success envelope\", () => pm.expect(pm.response.json().data).to.be.an(\"object\"));"
                 ]
               }
             }

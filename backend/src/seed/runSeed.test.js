@@ -44,6 +44,31 @@ describe("runSeeds (DB-36)", () => {
         expect(globalThis.__seedCalls).toEqual(["function"]);
     });
 
+    it("runs the demo seed only when the explicit demo option is selected", async () => {
+        await write(
+            "demoOrganisation.seed.js",
+            "export async function seed() { globalThis.__seedCalls.push('demo'); }\n"
+        );
+        await expect(runSeeds({ dir, log: quiet })).resolves.toEqual([]);
+        expect(globalThis.__seedCalls).toEqual([]);
+        await expect(
+            runSeeds({ dir, demo: true, log: quiet })
+        ).resolves.toEqual(["demoOrganisation.seed.js"]);
+        expect(globalThis.__seedCalls).toEqual(["demo"]);
+    });
+
+    it("never runs demo data in production, even when force is supplied", async () => {
+        await write(
+            "demoOrganisation.seed.js",
+            "export async function seed() { globalThis.__seedCalls.push('demo'); }\n"
+        );
+        const production = makeTestEnv({ NODE_ENV: "production" });
+        await expect(
+            runSeeds({ dir, demo: true, force: true, config: production, log: quiet })
+        ).rejects.toThrow("never allowed in production");
+        expect(globalThis.__seedCalls).toEqual([]);
+    });
+
     it("refuses to run in production without --force, and runs with it", async () => {
         await write(
             "a.seed.js",

@@ -221,6 +221,62 @@
         "deactivateTitle": "Deactivate {{name}}?",
         "deactivateBody": "All users in this organisation will be signed out immediately and cannot access the platform until it is restored. Restoring will not restore old sessions."
     },
+    "overview": {
+        "title": "Admin overview",
+        "subtitle": "A snapshot of learner activity, role readiness and training completion in your organisation.",
+        "totalLearners": "Total learners",
+        "activeLearners": "Active in the last 30 days",
+        "roleReadiness": "Average role readiness",
+        "courseCompletion": "Course completion rate",
+        "emptyTitle": "No learner data yet",
+        "emptyBody": "Organisation KPIs will appear when learner and course activity is available."
+    },
+    "analytics": {
+        "title": "Organisation analytics",
+        "subtitle": "Explore competency levels, the most common skill gaps and changes after training.",
+        "loading": "Loading analytics",
+        "error": "Analytics could not be loaded.",
+        "retry": "Try again",
+        "emptyTitle": "No analytics data yet",
+        "emptyBody": "Analytics will appear when learners have competency and training records.",
+        "heatmap": {
+            "title": "Department competency heatmap",
+            "description": "Average competency levels from 0 to 5 for active learners.",
+            "aria": "Heatmap of average competency levels across {{departments}} departments and {{competencies}} competencies.",
+            "department": "Department",
+            "competency": "Competency",
+            "averageLevel": "Average level",
+            "empty": "No competency levels to compare yet."
+        },
+        "gaps": {
+            "title": "Most common skill gaps",
+            "description": "Number of learners below the minimum level for their assigned role.",
+            "aria": "Bar chart of the {{count}} competencies with the most learners below their required level.",
+            "competency": "Competency",
+            "learners": "Learners below level",
+            "empty": "No role competency gaps were found."
+        },
+        "effectiveness": {
+            "title": "Training effectiveness",
+            "description": "Average competency-level change recorded after course completion or a passed quiz.",
+            "aria": "Average competency change across rolling 30, 60 and 90 day periods.",
+            "period": "Period",
+            "averageChange": "Average level change",
+            "events": "Training events",
+            "empty": "No completed courses or passed quizzes with competency history yet."
+        },
+        "departments": {
+            "title": "Departments",
+            "subtitle": "Learner counts and average role readiness by department.",
+            "tableCaption": "Department learner counts and average readiness",
+            "department": "Department",
+            "learners": "Learners",
+            "readiness": "Average readiness",
+            "progressLabel": "Average role readiness for {{department}}: {{value}}%",
+            "emptyTitle": "No departments to show",
+            "emptyBody": "Departments will appear after learners are assigned to them."
+        }
+    },
     "audit": {
         "title": "Audit trail",
         "subtitleAdmin": "Security-relevant events in your organisation, newest first. Each entry is chained to the one before it, so any change to history can be detected.",

@@ -66,7 +66,6 @@ export async function getProfile(userId) {
     return {
         ...toAuthUser(user),
         timezone: user.timezone,
-        ...onboardingFields(user),
     };
 }
 

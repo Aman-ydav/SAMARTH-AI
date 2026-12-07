@@ -7,6 +7,7 @@ const MAX_ANSWERS = 100;
    attempts never needs it, the attempt detail adds it with `select("+answers.explanation")`. */
 const answerRecordSchema = new mongoose.Schema(
     {
+        isDemo: { type: Boolean, default: false, select: false },
         questionId: { type: String, required: true, trim: true, maxlength: 64 },
         questionText: { type: String, trim: true, maxlength: 500 },
         selectedOptionIndex: { type: Number, required: true, min: 0, max: 5 },
@@ -25,6 +26,7 @@ const answerRecordSchema = new mongoose.Schema(
 
 const quizAttemptSchema = new mongoose.Schema(
     {
+        isDemo: { type: Boolean, default: false, select: false },
         userId: {
             type: mongoose.Schema.Types.ObjectId,
             ref: "User",

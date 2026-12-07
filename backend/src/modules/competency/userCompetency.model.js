@@ -18,6 +18,9 @@ const evidenceSchema = new mongoose.Schema(
         },
         sourceId: { type: String, trim: true, maxlength: 64 },
         score: { type: Number, min: 0, max: 100 },
+        previousLevel: { type: Number, min: 0, max: 5 },
+        level: { type: Number, min: 0, max: 5 },
+        isDemo: { type: Boolean, default: false, select: false },
         notes: { type: String, trim: true, maxlength: 300 },
         earnedAt: { type: Date, default: Date.now },
     },
@@ -26,6 +29,7 @@ const evidenceSchema = new mongoose.Schema(
 
 const userCompetencySchema = new mongoose.Schema(
     {
+        isDemo: { type: Boolean, default: false, select: false },
         userId: {
             type: mongoose.Schema.Types.ObjectId,
             ref: "User",

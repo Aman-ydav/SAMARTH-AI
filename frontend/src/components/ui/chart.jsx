@@ -47,6 +47,13 @@ function ChartContainer({ id, className, children, config, ...props }) {
 
 const ChartTooltip = RechartsPrimitive.Tooltip;
 const ChartLegend = RechartsPrimitive.Legend;
+const Bar = RechartsPrimitive.Bar;
+const BarChart = RechartsPrimitive.BarChart;
+const CartesianGrid = RechartsPrimitive.CartesianGrid;
+const Line = RechartsPrimitive.Line;
+const LineChart = RechartsPrimitive.LineChart;
+const XAxis = RechartsPrimitive.XAxis;
+const YAxis = RechartsPrimitive.YAxis;
 
 function ChartTooltipContent({ active, payload, label }) {
     const { config } = useChart();
@@ -106,6 +113,13 @@ export {
     ChartLegendContent,
     ChartTooltip,
     ChartTooltipContent,
+    Bar,
+    BarChart,
+    CartesianGrid,
+    Line,
+    LineChart,
+    XAxis,
+    YAxis,
     PolarAngleAxis,
     PolarGrid,
     PolarRadiusAxis,

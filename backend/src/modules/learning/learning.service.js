@@ -379,7 +379,7 @@ export async function simulateCourseCompletion(
         userId,
         competencyId: course.competencyId,
     })
-        .select("evidence")
+        .select("currentLevel evidence")
         .lean();
 
     const alreadyRecorded = existingComp?.evidence?.some(
@@ -400,6 +400,11 @@ export async function simulateCourseCompletion(
                         type: "course_completion",
                         sourceId: String(course.id),
                         score: 100,
+                        previousLevel: existingComp?.currentLevel ?? 0,
+                        level: Math.max(
+                            existingComp?.currentLevel ?? 0,
+                            course.targetLevel
+                        ),
                         notes: `Completed ${course.title} (Target Level ${course.targetLevel})`,
                         earnedAt: now,
                     },

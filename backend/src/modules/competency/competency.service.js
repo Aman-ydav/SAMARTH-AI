@@ -155,8 +155,14 @@ export async function saveSelfAssessment(userId, ratings) {
 
     const now = new Date();
     await Promise.all(
-        ratings.map(({ competencyId, level }) =>
-            UserCompetency.findOneAndUpdate(
+        ratings.map(async ({ competencyId, level }) => {
+            const existing = await UserCompetency.findOne({
+                userId,
+                competencyId,
+            })
+                .select("currentLevel")
+                .lean();
+            return UserCompetency.findOneAndUpdate(
                 { userId, competencyId },
                 {
                     $set: { currentLevel: level, lastAssessedAt: now },
@@ -166,6 +172,8 @@ export async function saveSelfAssessment(userId, ratings) {
                                 {
                                     type: "self_assessment",
                                     score: level * 20,
+                                    previousLevel: existing?.currentLevel ?? 0,
+                                    level,
                                     notes: `Self-rated as Level ${level}`,
                                     earnedAt: now,
                                 },
@@ -176,8 +184,8 @@ export async function saveSelfAssessment(userId, ratings) {
                     },
                 },
                 { upsert: true, returnDocument: "after" }
-            )
-        )
+            );
+        })
     );
     return getUserCompetencies(userId);
 }

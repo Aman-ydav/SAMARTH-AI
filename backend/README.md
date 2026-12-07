@@ -27,6 +27,7 @@ npm start                  # node src/index.js
 | `npm run format`                    | Prettier (4 spaces, double quotes).                                                                                                       |
 | `npm run db:sync-indexes`           | Prints the index diff (dry run). Add `-- --apply` to change the database.                                                                 |
 | `npm run migrate` / `npm run seed`  | Forward-only migrations / idempotent seeds. `seed` refuses production without `-- --force`.                                               |
+| `npm run seed:demo`                 | Explicitly adds the synthetic analytics organisation and learner history; never runs in production.                                       |
 
 ## Authentication (milestone 1)
 
@@ -35,6 +36,7 @@ The auth system lives in `src/modules/auth` (routes under `/api/v1/auth`), `src/
 
 - Tokens live only in cookies (`sai_access`, `sai_refresh`, `sai_csrf`); every unsafe request needs the `X-CSRF-Token` header.
 - `npm run seed` and every server start run the platform-admin sync (see Roles below): idempotent, nobody is ever demoted, an env password is temporary.
+- `npm run seed:demo` opts into fake `@demo.example.com` learners and synthetic competency/training history. The demo seed is excluded from ordinary `npm run seed` and is refused in production even with `--force`.
 - In development with `EMAIL_TRANSPORT=log` the verify and reset links are printed in the server log, labelled `DEV ONLY` (R40). Tests read them from the memory outbox (`GET /api/v1/__test__/outbox`, test mode only).
 - Per-IP rate limits are multiplied by `RATE_LIMIT_IP_MULTIPLIER`; per-email and per-user limits and lockouts never are.
 

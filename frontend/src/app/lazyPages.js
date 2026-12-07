@@ -126,6 +126,12 @@ export const lazyOnboarding = () =>
 
 export const lazyAdminAudit = () =>
     import("@/features/admin/pages/AdminAuditPage.jsx").then(toRoute);
+export const lazyAdminOverview = () =>
+    import("@/features/admin/pages/AdminOverviewPage.jsx").then(toRoute);
+export const lazyAdminAnalytics = () =>
+    import("@/features/admin/pages/AdminAnalyticsPage.jsx").then(toRoute);
+export const lazyAdminDepartments = () =>
+    import("@/features/admin/pages/AdminDepartmentsPage.jsx").then(toRoute);
 export const lazyAdminInvites = () =>
     import("@/features/admin/pages/AdminInvitesPage.jsx").then(toRoute);
 export const lazyAdminSettings = () =>
