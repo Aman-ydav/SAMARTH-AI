@@ -25,6 +25,7 @@ const answerRecordSchema = new mongoose.Schema(
 
 const quizAttemptSchema = new mongoose.Schema(
     {
+        isDemo: { type: Boolean, default: false },
         userId: {
             type: mongoose.Schema.Types.ObjectId,
             ref: "User",

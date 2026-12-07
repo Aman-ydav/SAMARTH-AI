@@ -219,6 +219,13 @@ export async function submitQuizAttempt(userId, quizId, userAnswers) {
     // Competency loop closure: a pass raises the level, never lowers it. `$max` makes that one atomic step, so two attempts
     // finishing together cannot overwrite a higher level with a lower one.
     if (passed) {
+        const existing = await UserCompetency.findOne({
+            userId,
+            competencyId: fullQuiz.competencyId,
+        })
+            .select("currentLevel")
+            .lean();
+        const previousLevel = existing?.currentLevel ?? 0;
         const updated = await UserCompetency.findOneAndUpdate(
             { userId, competencyId: fullQuiz.competencyId },
             {
@@ -231,6 +238,8 @@ export async function submitQuizAttempt(userId, quizId, userAnswers) {
                                 type: "quiz_attempt",
                                 sourceId: String(attempt._id),
                                 score: scorePercent,
+                                previousLevel,
+                                level: Math.max(previousLevel, fullQuiz.level),
                                 notes: `Passed the Level ${fullQuiz.level} quiz (${scorePercent}%)`,
                                 earnedAt: new Date(),
                             },

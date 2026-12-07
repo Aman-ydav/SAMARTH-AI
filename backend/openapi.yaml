@@ -2514,6 +2514,146 @@ paths:
                     $ref: "#/components/responses/Error409"
                 "429":
                     $ref: "#/components/responses/Error429"
+    /admin/analytics/heatmap:
+        get:
+            tags: [Admin]
+            operationId: getAdminAnalyticsHeatmap
+            summary: Average competency levels by department
+            description: Results are scoped to the authenticated user's organisation and capped at 2,000 department/competency rows.
+            security: *a8
+            responses:
+                "200":
+                    description: Tenant-scoped competency heatmap
+                    content:
+                        application/json:
+                            schema:
+                                allOf:
+                                    - $ref: "#/components/schemas/SuccessEnvelope"
+                                    - type: object
+                                      properties:
+                                          data:
+                                              $ref: "#/components/schemas/AdminAnalyticsHeatmap"
+                "400":
+                    $ref: "#/components/responses/Error400"
+                    description: "Codes: VALIDATION_ERROR (unknown query keys)."
+                "401":
+                    $ref: "#/components/responses/Error401"
+                "403":
+                    $ref: "#/components/responses/Error403"
+                "429":
+                    $ref: "#/components/responses/Error429"
+    /admin/analytics/top-gaps:
+        get:
+            tags: [Admin]
+            operationId: getAdminAnalyticsTopGaps
+            summary: Top competencies below learner role requirements
+            description: Counts learners below their assigned role level within the authenticated user's organisation; returns at most 10 competencies.
+            security: *a8
+            responses:
+                "200":
+                    description: Highest-frequency role competency gaps
+                    content:
+                        application/json:
+                            schema:
+                                allOf:
+                                    - $ref: "#/components/schemas/SuccessEnvelope"
+                                    - type: object
+                                      properties:
+                                          data:
+                                              $ref: "#/components/schemas/AdminAnalyticsTopGaps"
+                "400":
+                    $ref: "#/components/responses/Error400"
+                    description: "Codes: VALIDATION_ERROR (unknown query keys)."
+                "401":
+                    $ref: "#/components/responses/Error401"
+                "403":
+                    $ref: "#/components/responses/Error403"
+                "429":
+                    $ref: "#/components/responses/Error429"
+    /admin/analytics/summary:
+        get:
+            tags: [Admin]
+            operationId: getAdminAnalyticsSummary
+            summary: Organisation learner and training KPIs
+            description: Aggregates active learners, 30-day activity, role-weighted readiness and enrolment completion within the caller's organisation.
+            security: *a8
+            responses:
+                "200":
+                    description: Analytics KPI summary
+                    content:
+                        application/json:
+                            schema:
+                                allOf:
+                                    - $ref: "#/components/schemas/SuccessEnvelope"
+                                    - type: object
+                                      properties:
+                                          data:
+                                              $ref: "#/components/schemas/AdminAnalyticsSummary"
+                "400":
+                    $ref: "#/components/responses/Error400"
+                    description: "Codes: VALIDATION_ERROR (unknown query keys)."
+                "401":
+                    $ref: "#/components/responses/Error401"
+                "403":
+                    $ref: "#/components/responses/Error403"
+                "429":
+                    $ref: "#/components/responses/Error429"
+    /admin/analytics/effectiveness:
+        get:
+            tags: [Admin]
+            operationId: getAdminAnalyticsEffectiveness
+            summary: Competency changes after completed courses and passed quizzes
+            description: Returns average evidence-level changes in rolling 30-, 60- and 90-day windows for learners in the caller's organisation.
+            security: *a8
+            responses:
+                "200":
+                    description: Rolling training effectiveness buckets
+                    content:
+                        application/json:
+                            schema:
+                                allOf:
+                                    - $ref: "#/components/schemas/SuccessEnvelope"
+                                    - type: object
+                                      properties:
+                                          data:
+                                              $ref: "#/components/schemas/AdminAnalyticsEffectiveness"
+                "400":
+                    $ref: "#/components/responses/Error400"
+                    description: "Codes: VALIDATION_ERROR (unknown query keys)."
+                "401":
+                    $ref: "#/components/responses/Error401"
+                "403":
+                    $ref: "#/components/responses/Error403"
+                "429":
+                    $ref: "#/components/responses/Error429"
+    /admin/analytics/departments:
+        get:
+            tags: [Admin]
+            operationId: getAdminAnalyticsDepartments
+            summary: Learner counts and average readiness by department
+            description: Department summaries are scoped to the authenticated user's organisation and capped at 100 rows.
+            security: *a8
+            responses:
+                "200":
+                    description: Department readiness summary
+                    content:
+                        application/json:
+                            schema:
+                                allOf:
+                                    - $ref: "#/components/schemas/SuccessEnvelope"
+                                    - type: object
+                                      properties:
+                                          data:
+                                              $ref: "#/components/schemas/AdminAnalyticsDepartments"
+                "400":
+                    $ref: "#/components/responses/Error400"
+                    description: "Codes: VALIDATION_ERROR (unknown query keys)."
+                "401":
+                    $ref: "#/components/responses/Error401"
+                "403":
+                    $ref: "#/components/responses/Error403"
+                "429":
+                    $ref: "#/components/responses/Error429"
     /organisations:
         get:
             tags:
@@ -3685,6 +3825,90 @@ components:
                 meta:
                     type: object
                     description: Pagination or request metadata (not used by milestone 1).
+            additionalProperties: false
+        AdminAnalyticsHeatmap:
+            type: object
+            required: [rows]
+            properties:
+                rows:
+                    type: array
+                    maxItems: 2000
+                    items:
+                        type: object
+                        required: [department, competencyId, averageLevel, learnerCount]
+                        properties:
+                            department: { type: string }
+                            competencyId: { type: string }
+                            averageLevel: { type: number, minimum: 0, maximum: 5 }
+                            learnerCount: { type: integer, minimum: 1 }
+                        additionalProperties: false
+            additionalProperties: false
+        AdminAnalyticsTopGaps:
+            type: object
+            required: [gaps]
+            properties:
+                gaps:
+                    type: array
+                    maxItems: 10
+                    items:
+                        type: object
+                        required: [competencyId, name, learnerCountBelowRequired, averageGap]
+                        properties:
+                            competencyId: { type: string }
+                            name: { type: string }
+                            learnerCountBelowRequired: { type: integer, minimum: 1 }
+                            averageGap: { type: number, minimum: 0 }
+                        additionalProperties: false
+            additionalProperties: false
+        AdminAnalyticsSummary:
+            type: object
+            required: [summary]
+            properties:
+                summary:
+                    type: object
+                    required: [totalLearners, activeLearnersLast30Days, averageRoleReadiness, courseCompletionRate]
+                    properties:
+                        totalLearners: { type: integer, minimum: 0 }
+                        activeLearnersLast30Days: { type: integer, minimum: 0 }
+                        averageRoleReadiness: { type: number, minimum: 0, maximum: 100 }
+                        courseCompletionRate: { type: number, minimum: 0, maximum: 100 }
+                    additionalProperties: false
+            additionalProperties: false
+        AdminAnalyticsEffectiveness:
+            type: object
+            required: [buckets]
+            properties:
+                buckets:
+                    type: array
+                    minItems: 3
+                    maxItems: 3
+                    items:
+                        type: object
+                        required: [bucket, days, eventCount, averageLevelChange, courseCompletions, quizPasses]
+                        properties:
+                            bucket: { type: string, enum: [30-day, 60-day, 90-day] }
+                            days: { type: integer, enum: [30, 60, 90] }
+                            eventCount: { type: integer, minimum: 0 }
+                            averageLevelChange: { type: number, minimum: 0, maximum: 5 }
+                            courseCompletions: { type: integer, minimum: 0 }
+                            quizPasses: { type: integer, minimum: 0 }
+                        additionalProperties: false
+            additionalProperties: false
+        AdminAnalyticsDepartments:
+            type: object
+            required: [departments]
+            properties:
+                departments:
+                    type: array
+                    maxItems: 100
+                    items:
+                        type: object
+                        required: [department, learnerCount, averageReadiness]
+                        properties:
+                            department: { type: string }
+                            learnerCount: { type: integer, minimum: 1 }
+                            averageReadiness: { type: number, minimum: 0, maximum: 100 }
+                        additionalProperties: false
             additionalProperties: false
         ErrorEnvelope:
             type: object

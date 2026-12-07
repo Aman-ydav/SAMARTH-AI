@@ -5,6 +5,7 @@ import { emailService as defaultEmailService } from "#services/email.service.js"
 import { logger } from "#utils/logger.js";
 import { attachDeps } from "#utils/requestContext.js";
 import { ADMIN_LIMITS } from "./admin.constants.js";
+import { createAnalyticsRoutes } from "#modules/analytics/index.js";
 import { createInviteRoutes } from "./adminInvites.routes.js";
 import { createOrganisationSettingsRoutes } from "./adminOrganisation.routes.js";
 import { createUserRoutes } from "./adminUsers.routes.js";
@@ -39,6 +40,7 @@ export function createAdminRouter({
     };
     const router = Router();
     router.use(attachDeps(deps));
+    router.use(createAnalyticsRoutes(deps));
     router.use(createInviteRoutes(deps));
     router.use(createUserRoutes(deps));
     router.use(createOrganisationSettingsRoutes(deps));

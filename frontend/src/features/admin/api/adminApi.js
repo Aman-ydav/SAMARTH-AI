@@ -251,6 +251,46 @@ export async function restoreOrganisation({ id }, { signal } = {}) {
     return readOrganisation(data?.organisation);
 }
 
+export async function getAnalyticsSummary({ signal } = {}) {
+    const { data } = await apiClient.get(
+        "/admin/analytics/summary",
+        withSignal(signal)
+    );
+    return data?.summary ?? null;
+}
+
+export async function getAnalyticsHeatmap({ signal } = {}) {
+    const { data } = await apiClient.get(
+        "/admin/analytics/heatmap",
+        withSignal(signal)
+    );
+    return Array.isArray(data?.rows) ? data.rows : null;
+}
+
+export async function getAnalyticsTopGaps({ signal } = {}) {
+    const { data } = await apiClient.get(
+        "/admin/analytics/top-gaps",
+        withSignal(signal)
+    );
+    return Array.isArray(data?.gaps) ? data.gaps : null;
+}
+
+export async function getAnalyticsEffectiveness({ signal } = {}) {
+    const { data } = await apiClient.get(
+        "/admin/analytics/effectiveness",
+        withSignal(signal)
+    );
+    return Array.isArray(data?.buckets) ? data.buckets : null;
+}
+
+export async function getAnalyticsDepartments({ signal } = {}) {
+    const { data } = await apiClient.get(
+        "/admin/analytics/departments",
+        withSignal(signal)
+    );
+    return Array.isArray(data?.departments) ? data.departments : null;
+}
+
 /** Rejection payload for a 2xx response that lacks the expected record (FE-37). */
 export const invalidResponse = () =>
     toApiError({ statusCode: 200, code: API_ERROR_CODES.INVALID_RESPONSE });
