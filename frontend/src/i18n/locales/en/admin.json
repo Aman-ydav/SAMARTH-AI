@@ -261,6 +261,11 @@
             "description": "Average competency-level change recorded after course completion or a passed quiz.",
             "aria": "Average competency change across rolling 30, 60 and 90 day periods.",
             "period": "Period",
+            "periods": {
+                "30": "Last 30 days",
+                "60": "Last 60 days",
+                "90": "Last 90 days"
+            },
             "averageChange": "Average level change",
             "events": "Training events",
             "empty": "No completed courses or passed quizzes with competency history yet."

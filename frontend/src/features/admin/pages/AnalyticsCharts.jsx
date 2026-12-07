@@ -106,6 +106,13 @@ export function TopGapsChart({ gaps = [], status, onRetry }) {
 
 export function TrainingEffectivenessChart({ buckets = [], status, onRetry }) {
     const { t } = useTranslation("admin");
+    const localizedBuckets = buckets.map((bucket) => ({
+        ...bucket,
+        bucket:
+            [30, 60, 90].includes(bucket.days)
+                ? t(`analytics.effectiveness.periods.${bucket.days}`)
+                : bucket.bucket,
+    }));
     const config = {
         averageLevelChange: {
             label: t("analytics.effectiveness.averageChange"),
@@ -137,7 +144,7 @@ export function TrainingEffectivenessChart({ buckets = [], status, onRetry }) {
                             className="h-72 min-h-72 w-full aspect-auto"
                         >
                             <LineChart
-                                data={buckets}
+                                data={localizedBuckets}
                                 margin={{ left: 8, right: 12 }}
                             >
                                 <CartesianGrid vertical={false} />
@@ -176,7 +183,7 @@ export function TrainingEffectivenessChart({ buckets = [], status, onRetry }) {
                             </tr>
                         </thead>
                         <tbody>
-                            {buckets.map((bucket) => (
+                            {localizedBuckets.map((bucket) => (
                                 <tr key={bucket.bucket}>
                                     <th scope="row">{bucket.bucket}</th>
                                     <td>{bucket.averageLevelChange}</td>

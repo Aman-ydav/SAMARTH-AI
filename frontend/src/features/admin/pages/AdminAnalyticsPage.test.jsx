@@ -103,6 +103,20 @@ describe("admin analytics pages", () => {
         await expectAccessible(container);
     });
 
+    it("translates training bucket labels in Hindi", async () => {
+        await i18n.changeLanguage("hi");
+        renderWithProviders(<AdminAnalyticsPage />);
+        expect(
+            await screen.findByRole("row", { name: /पिछले 30 दिन/ })
+        ).toBeVisible();
+        expect(
+            screen.getByRole("row", { name: /पिछले 60 दिन/ })
+        ).toBeVisible();
+        expect(
+            screen.getByRole("row", { name: /पिछले 90 दिन/ })
+        ).toBeVisible();
+    });
+
     it("renders departments in Hindi with labelled readiness progress", async () => {
         await i18n.changeLanguage("hi");
         renderWithProviders(<AdminDepartmentsPage />);

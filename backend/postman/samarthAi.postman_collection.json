@@ -18141,6 +18141,42 @@
           ]
         },
         {
+          "name": "POST /auth/login - sign the profile user back in for onboarding",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{apiPrefix}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{profileEmail}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const sai = eval(pm.collectionVariables.get(\"saiLib\"))(pm);",
+                  "sai.ok(200, \"Signed in\");",
+                  "sai.fullSession(false);",
+                  "pm.test(\"the profile user is signed in\", () => pm.expect(sai.body().data.user.email).to.eql(pm.variables.get(\"profileEmail\")));"
+                ]
+              }
+            }
+          ]
+        },
+        {
           "name": "PATCH /profile/onboarding - saves the onboarding fields",
           "request": {
             "method": "PATCH",
@@ -18291,12 +18327,61 @@
           },
           "event": [
             {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const sai = eval(pm.collectionVariables.get(\"saiLib\"))(pm);",
+                  "(async () => {",
+                  "if (sai.skipUnlessLocal()) return;",
+                  "await sai.forgetSession();",
+                  "})().catch((e) => pm.test(\"pre-request script failed: \" + e.message, () => { throw e; }));"
+                ]
+              }
+            },
+            {
               "listen": "test",
               "script": {
                 "type": "text/javascript",
                 "exec": [
                   "const sai = eval(pm.collectionVariables.get(\"saiLib\"))(pm);",
                   "sai.fail(401, \"AUTH_REQUIRED\", { noFieldErrors: true });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /auth/login - sign the profile user back in for notification preferences",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{apiPrefix}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{profileEmail}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const sai = eval(pm.collectionVariables.get(\"saiLib\"))(pm);",
+                  "sai.ok(200, \"Signed in\");",
+                  "sai.fullSession(false);",
+                  "pm.test(\"the profile user is signed in\", () => pm.expect(sai.body().data.user.email).to.eql(pm.variables.get(\"profileEmail\")));"
                 ]
               }
             }
@@ -22495,6 +22580,55 @@
                 "exec": [
                   "const sai = eval(pm.collectionVariables.get(\"saiLib\"))(pm);",
                   "sai.fail(401, \"AUTH_REQUIRED\", { noFieldErrors: true });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /auth/login - org admin signs in for analytics",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{apiPrefix}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{orgAdminEmail}}\",\n  \"password\": \"{{orgAdminPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const sai = eval(pm.collectionVariables.get(\"saiLib\"))(pm);",
+                  "(async () => {",
+                  "if (sai.skipUnlessLocal()) return;",
+                  "if (sai.skipUnless(\"orgAdminEmail\", \"orgAdminPassword\")) return;",
+                  "})().catch((e) => pm.test(\"pre-request script failed: \" + e.message, () => { throw e; }));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const sai = eval(pm.collectionVariables.get(\"saiLib\"))(pm);",
+                  "sai.ok(200, \"Signed in\");",
+                  "sai.fullSession(false);",
+                  "pm.test(\"analytics session is an organisation admin\", () => pm.expect(sai.body().data.user.role).to.eql(\"admin\"));"
                 ]
               }
             }
