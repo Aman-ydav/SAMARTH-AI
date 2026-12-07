@@ -198,6 +198,7 @@
         "name": "Organisation name",
         "code": "Registration code",
         "domains": "Allowed email domains",
+        "domainsPlaceholder": "example.gov.in, example.nic.in",
         "domainsHint": "Comma-separated. Leave blank to allow any domain.",
         "selfRegistration": "Allow self-registration",
         "emailVerification": "Require email verification",

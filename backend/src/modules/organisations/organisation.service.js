@@ -10,14 +10,8 @@ import { ApiError } from "#utils/apiError.js";
 import { escapeRegex, toObjectId } from "#utils/mongo.js";
 import { ne } from "#utils/mongoOps.js";
 import { buildPageMeta, parsePagination } from "#utils/pagination.js";
-import { normalizeEmail } from "#utils/strings.js";
 import { Organisation } from "./organisation.model.js";
 
-const DEFAULT_ORGANISATION = Object.freeze({
-    name: "SAMARTH AI",
-    nameKey: "samarth ai",
-    code: "default",
-});
 const ORGANISATION_SORTS = Object.freeze({
     name: "nameKey",
     code: "code",
@@ -25,8 +19,6 @@ const ORGANISATION_SORTS = Object.freeze({
 });
 
 const isDuplicateKey = (error) => error?.code === 11000;
-const unavailable = () =>
-    ApiError.forbidden(ERROR_CODES.ORGANISATION_UNAVAILABLE);
 const normaliseName = (value) =>
     value.trim().normalize("NFKC").replace(/\s+/g, " ").toLowerCase();
 
@@ -42,8 +34,7 @@ export function toOrganisationView(organisation) {
         settings: {
             allowSelfRegistration: plain.settings.allowSelfRegistration,
             allowedEmailDomains: [...plain.settings.allowedEmailDomains],
-            requireEmailVerification:
-                plain.settings.requireEmailVerification,
+            requireEmailVerification: plain.settings.requireEmailVerification,
             allowGoogleLogin: plain.settings.allowGoogleLogin,
         },
         active: plain.deletedAt === null || plain.deletedAt === undefined,
@@ -51,83 +42,6 @@ export function toOrganisationView(organisation) {
         createdAt: plain.createdAt,
         updatedAt: plain.updatedAt,
     };
-}
-
-/** Idempotent bootstrap for the stable tenant used by existing accounts. */
-export async function ensureDefaultOrganisation() {
-    const organisation = await Organisation.findByIdAndUpdate(
-        DEFAULT_ORG_ID,
-        {
-            $setOnInsert: {
-                ...DEFAULT_ORGANISATION,
-                settings: {
-                    allowSelfRegistration: true,
-                    allowedEmailDomains: [],
-                    requireEmailVerification: true,
-                    allowGoogleLogin: true,
-                },
-            },
-            $set: { deletedAt: null },
-        },
-        {
-            upsert: true,
-            returnDocument: "after",
-            runValidators: true,
-            setDefaultsOnInsert: true,
-            withDeleted: true,
-        }
-    );
-    return toOrganisationView(organisation);
-}
-
-export async function getActiveOrganisationById(id) {
-    return Organisation.findById(toObjectId(id));
-}
-
-export async function assertOrganisationActive(id) {
-    const organisation = await getActiveOrganisationById(id);
-    if (!organisation)
-        throw ApiError.forbidden(ERROR_CODES.ORGANISATION_INACTIVE);
-    return organisation;
-}
-
-export function assertOrganisationEmailAllowed(email, organisation) {
-    const allowed = organisation.settings.allowedEmailDomains;
-    if (allowed.length === 0) return;
-    const domain = normalizeEmail(email).split("@").pop();
-    if (allowed.some((item) => domain === item || domain.endsWith(`.${item}`)))
-        return;
-    throw ApiError.forbidden(ERROR_CODES.DOMAIN_NOT_ALLOWED, {
-        errors: [
-            {
-                field: "email",
-                message: "This email domain is not allowed.",
-                code: ERROR_CODES.DOMAIN_NOT_ALLOWED,
-            },
-        ],
-    });
-}
-
-export async function resolveOrganisationForSignup({
-    organisationCode,
-    email,
-}) {
-    const organisation = organisationCode
-        ? await Organisation.findOne({
-              code: organisationCode.trim().toLowerCase(),
-          })
-        : await Organisation.findById(DEFAULT_ORG_ID);
-    if (!organisation || !organisation.settings.allowSelfRegistration)
-        throw unavailable();
-    assertOrganisationEmailAllowed(email, organisation);
-    return organisation;
-}
-
-export async function assertGoogleLoginAllowed(id) {
-    const organisation = await assertOrganisationActive(id);
-    if (!organisation.settings.allowGoogleLogin)
-        throw ApiError.forbidden(ERROR_CODES.FORBIDDEN);
-    return organisation;
 }
 
 export async function listOrganisations(query = {}) {
@@ -201,24 +115,19 @@ export async function createOrganisation(input, actor, now = new Date()) {
             return toOrganisationView(organisation);
         });
     } catch (error) {
-        if (isDuplicateKey(error)) throw ApiError.conflict(ERROR_CODES.CONFLICT);
+        if (isDuplicateKey(error))
+            throw ApiError.conflict(ERROR_CODES.CONFLICT);
         throw error;
     }
 }
 
-export async function updateOrganisation(
-    id,
-    input,
-    actor,
-    now = new Date()
-) {
+export async function updateOrganisation(id, input, actor, now = new Date()) {
     try {
         return await withTransaction(async (session) => {
             const organisation = await Organisation.findById(
                 toObjectId(id)
             ).session(session);
-            if (!organisation)
-                throw ApiError.notFound(ERROR_CODES.NOT_FOUND);
+            if (!organisation) throw ApiError.notFound(ERROR_CODES.NOT_FOUND);
             if (organisation.__v !== input.expectedVersion)
                 throw ApiError.conflict(ERROR_CODES.CONFLICT);
 
@@ -258,7 +167,8 @@ export async function updateOrganisation(
             return toOrganisationView(organisation);
         });
     } catch (error) {
-        if (isDuplicateKey(error)) throw ApiError.conflict(ERROR_CODES.CONFLICT);
+        if (isDuplicateKey(error))
+            throw ApiError.conflict(ERROR_CODES.CONFLICT);
         if (error instanceof mongoose.Error.VersionError)
             throw ApiError.conflict(ERROR_CODES.CONFLICT);
         throw error;
@@ -270,9 +180,8 @@ export async function deactivateOrganisation(id, actor, now = new Date()) {
     if (String(objectId) === DEFAULT_ORG_ID)
         throw ApiError.conflict(ERROR_CODES.CONFLICT);
     return withTransaction(async (session) => {
-        const organisation = await Organisation.findById(objectId).session(
-            session
-        );
+        const organisation =
+            await Organisation.findById(objectId).session(session);
         if (!organisation) {
             const deleted = await Organisation.findById(objectId)
                 .setOptions({ withDeleted: true })
@@ -318,8 +227,7 @@ export async function restoreOrganisation(id, actor, now = new Date()) {
             const organisation = await Organisation.findById(toObjectId(id))
                 .setOptions({ withDeleted: true })
                 .session(session);
-            if (!organisation)
-                throw ApiError.notFound(ERROR_CODES.NOT_FOUND);
+            if (!organisation) throw ApiError.notFound(ERROR_CODES.NOT_FOUND);
             if (
                 organisation.deletedAt === null ||
                 organisation.deletedAt === undefined
@@ -341,7 +249,8 @@ export async function restoreOrganisation(id, actor, now = new Date()) {
             return toOrganisationView(organisation);
         });
     } catch (error) {
-        if (isDuplicateKey(error)) throw ApiError.conflict(ERROR_CODES.CONFLICT);
+        if (isDuplicateKey(error))
+            throw ApiError.conflict(ERROR_CODES.CONFLICT);
         if (error instanceof mongoose.Error.VersionError)
             throw ApiError.conflict(ERROR_CODES.CONFLICT);
         throw error;

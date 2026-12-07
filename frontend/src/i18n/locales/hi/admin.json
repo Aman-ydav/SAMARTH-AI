@@ -198,6 +198,7 @@
         "name": "संगठन का नाम",
         "code": "पंजीकरण कोड",
         "domains": "अनुमत ईमेल डोमेन",
+        "domainsPlaceholder": "example.gov.in, example.nic.in",
         "domainsHint": "अल्पविराम से अलग करें। कोई भी डोमेन स्वीकार करने के लिए खाली छोड़ें।",
         "selfRegistration": "स्वयं पंजीकरण की अनुमति दें",
         "emailVerification": "ईमेल सत्यापन आवश्यक करें",

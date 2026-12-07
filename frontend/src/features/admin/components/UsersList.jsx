@@ -54,19 +54,21 @@ export function UsersList({ actor, query, setQuery, onRefresh }) {
 
     useEffect(() => {
         if (actor?.role !== ROLES.SUPERADMIN) return undefined;
-        const controller = new AbortController();
+        let current = true;
         adminApi
-            .listOrganisations({ status: "active", limit: 100 }, {
-                signal: controller.signal,
-            })
+            .listOrganisations({ status: "active", limit: 100 })
             .then(({ items }) => {
-                setOrganisations(items);
-                setOrganisationError(null);
+                if (current) {
+                    setOrganisations(items);
+                    setOrganisationError(null);
+                }
             })
             .catch((error) => {
-                if (!controller.signal.aborted) setOrganisationError(error);
+                if (current) setOrganisationError(error);
             });
-        return () => controller.abort();
+        return () => {
+            current = false;
+        };
     }, [actor?.role]);
 
     const hasData = loadedKey === queryKeyOf(query);

@@ -49,8 +49,7 @@ export function OrganisationChangeDialog({ target, onClose, onRefresh }) {
             ? organisationState.items
             : [];
     const loadError =
-        organisationState.targetId === target?.id &&
-        organisationState.error;
+        organisationState.targetId === target?.id && organisationState.error;
     const organisationId =
         selection.targetId === target?.id
             ? selection.organisationId
@@ -58,20 +57,20 @@ export function OrganisationChangeDialog({ target, onClose, onRefresh }) {
 
     useEffect(() => {
         if (!target) return undefined;
-        const controller = new AbortController();
+        let current = true;
         adminApi
-            .listOrganisations({ status: "active", limit: 100 }, {
-                signal: controller.signal,
+            .listOrganisations({ status: "active", limit: 100 })
+            .then(({ items }) => {
+                if (current) {
+                    setOrganisationState({
+                        targetId: target.id,
+                        items,
+                        error: false,
+                    });
+                }
             })
-            .then(({ items }) =>
-                setOrganisationState({
-                    targetId: target.id,
-                    items,
-                    error: false,
-                })
-            )
             .catch(() => {
-                if (!controller.signal.aborted) {
+                if (current) {
                     setOrganisationState({
                         targetId: target.id,
                         items: [],
@@ -79,7 +78,9 @@ export function OrganisationChangeDialog({ target, onClose, onRefresh }) {
                     });
                 }
             });
-        return () => controller.abort();
+        return () => {
+            current = false;
+        };
     }, [target]);
 
     const close = () => {
@@ -106,8 +107,9 @@ export function OrganisationChangeDialog({ target, onClose, onRefresh }) {
                     t("admin:users.organisationDialog.done", {
                         name,
                         organisation:
-                            organisations.find((item) => item.id === updated.orgId)
-                                ?.name ?? updated.orgId,
+                            organisations.find(
+                                (item) => item.id === updated.orgId
+                            )?.name ?? updated.orgId,
                     }),
                     `organisation-changed-${target.id}`
                 );

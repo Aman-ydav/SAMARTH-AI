@@ -7,6 +7,7 @@ import { FormFailureAlert } from "@/components/common/FormFailureAlert";
 import { SubmitButton } from "@/components/common/SubmitButton";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { InfoIcon } from "@/components/icons";
+import { InviteOrganisationField } from "@/features/admin/components/InviteOrganisationField";
 import {
     Card,
     CardContent,
@@ -68,20 +69,21 @@ export function InviteForm({ role: actorRole, roles, onInvited }) {
 
     useEffect(() => {
         if (actorRole !== ROLES.SUPERADMIN) return undefined;
-        const controller = new AbortController();
+        let current = true;
         adminApi
-            .listOrganisations(
-                { status: "active", limit: 100 },
-                { signal: controller.signal }
-            )
+            .listOrganisations({ status: "active", limit: 100 })
             .then(({ items }) => {
-                setOrganisations(items);
-                setOrganisationError(false);
+                if (current) {
+                    setOrganisations(items);
+                    setOrganisationError(false);
+                }
             })
             .catch(() => {
-                if (!controller.signal.aborted) setOrganisationError(true);
+                if (current) setOrganisationError(true);
             });
-        return () => controller.abort();
+        return () => {
+            current = false;
+        };
     }, [actorRole]);
 
     const onSubmit = form.handleSubmit((values) =>
@@ -249,88 +251,19 @@ export function InviteForm({ role: actorRole, roles, onInvited }) {
                                 </FieldError>
                             </Field>
                             {actorRole === ROLES.SUPERADMIN && (
-                                <Field
-                                    data-invalid={Boolean(
-                                        errors.organisationId
-                                    )}
-                                >
-                                    <FieldLabel htmlFor="invite-organisation">
-                                        {t(
-                                            "admin:invites.form.organisation"
-                                        )}
-                                    </FieldLabel>
-                                    <Controller
-                                        control={form.control}
-                                        name="organisationId"
-                                        render={({ field }) => (
-                                            <Select
-                                                value={field.value}
-                                                onValueChange={field.onChange}
-                                                disabled={
-                                                    action.pending ||
-                                                    organisationError ||
-                                                    organisations.length === 0
-                                                }
-                                            >
-                                                <SelectTrigger
-                                                    id="invite-organisation"
-                                                    ref={field.ref}
-                                                    onBlur={field.onBlur}
-                                                    className="w-full"
-                                                    aria-invalid={
-                                                        errors.organisationId
-                                                            ? true
-                                                            : undefined
-                                                    }
-                                                    aria-describedby={
-                                                        errors.organisationId
-                                                            ? "invite-organisation-error"
-                                                            : undefined
-                                                    }
-                                                >
-                                                    <SelectValue
-                                                        placeholder={t(
-                                                            "admin:invites.form.organisationPlaceholder"
-                                                        )}
-                                                    />
-                                                </SelectTrigger>
-                                                <SelectContent>
-                                                    {organisations.map(
-                                                        (organisation) => (
-                                                            <SelectItem
-                                                                key={
-                                                                    organisation.id
-                                                                }
-                                                                value={
-                                                                    organisation.id
-                                                                }
-                                                            >
-                                                                {
-                                                                    organisation.name
-                                                                }
-                                                            </SelectItem>
-                                                        )
-                                                    )}
-                                                </SelectContent>
-                                            </Select>
-                                        )}
-                                    />
-                                    <FieldError id="invite-organisation-error">
-                                        {text(
-                                            errors.organisationId?.message
-                                        )}
-                                    </FieldError>
-                                    {organisationError && (
-                                        <p
-                                            role="alert"
-                                            className="text-sm text-destructive"
-                                        >
-                                            {t(
-                                                "admin:organisations.loadError"
-                                            )}
-                                        </p>
-                                    )}
-                                </Field>
+                                <InviteOrganisationField
+                                    control={form.control}
+                                    error={errors.organisationId}
+                                    disabled={
+                                        action.pending ||
+                                        organisationError ||
+                                        organisations.length === 0
+                                    }
+                                    organisations={organisations}
+                                    organisationError={organisationError}
+                                    text={text}
+                                    t={t}
+                                />
                             )}
                         </FieldGroup>
                     </fieldset>
