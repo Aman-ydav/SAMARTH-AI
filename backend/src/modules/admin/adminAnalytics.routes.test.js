@@ -7,12 +7,12 @@ import {
     it,
     vi,
 } from "vitest";
+import request from "supertest";
 import { Competency } from "#modules/competency/competency.model.js";
 import { RoleProfile } from "#modules/competency/roleProfile.model.js";
 import { UserCompetency } from "#modules/competency/userCompetency.model.js";
 import { Enrolment } from "#modules/learning/enrolment.model.js";
 import { createUser, newObjectId } from "#tests/factories/user.factory.js";
-import { createAuthAgent } from "#tests/helpers/authAgent.js";
 import { buildAuthApp, loginAs } from "#tests/helpers/authApp.js";
 import {
     resetAuthDb,
@@ -149,7 +149,7 @@ async function setupWorld() {
 describe("GET /admin/analytics/*", () => {
     it("requires an admin role and allows both admin roles", async () => {
         const { app, asAdmin, asSuperadmin } = await setupWorld();
-        const anonymous = await createAuthAgent(app);
+        const anonymous = request(app);
         expect((await anonymous.get(`${BASE}/summary`)).status).toBe(401);
 
         const learner = await createUser({ email: "analytics-reader@example.test" });

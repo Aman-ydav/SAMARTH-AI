@@ -27,7 +27,10 @@ function makeReportThunk(name, load) {
         async (arg, { signal, rejectWithValue }) => {
             try {
                 const data = await load({ signal });
-                return data ?? rejectWithValue(adminApi.invalidResponse());
+                if (data === null) {
+                    return rejectWithValue(adminApi.invalidResponse());
+                }
+                return { data, fetchedAt: Date.now() };
             } catch (error) {
                 return rejectWithValue(toApiError(error));
             }
@@ -89,9 +92,9 @@ const adminAnalyticsSlice = createSlice({
                 })
                 .addCase(thunk.fulfilled, (state, { payload, meta }) => {
                     if (meta.requestId !== state[name].requestId) return;
-                    state[name].data = payload;
+                    state[name].data = payload.data;
                     state[name].status = STATUS.SUCCEEDED;
-                    state[name].lastFetchedAt = Date.now();
+                    state[name].lastFetchedAt = payload.fetchedAt;
                 })
                 .addCase(thunk.rejected, (state, action) => {
                     if (action.meta.requestId !== state[name].requestId) return;

@@ -48,7 +48,7 @@ const organisationSchema = new mongoose.Schema(
             maxlength: 20,
             match: [/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/, "ORGANISATION_CODE_INVALID"],
         },
-        isDemo: { type: Boolean, default: false },
+        isDemo: { type: Boolean, default: false, select: false },
         settings: { type: settingsSchema, default: () => ({}) },
     },
     {

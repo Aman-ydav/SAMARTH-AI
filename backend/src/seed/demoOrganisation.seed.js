@@ -43,7 +43,7 @@ const stableAttemptId = (learnerIndex, skillIndex) => {
 async function ensureDemoOrganisation() {
     const organisation = await Organisation.findOne({
         code: ORGANISATION.code,
-    });
+    }).select("+isDemo");
     if (organisation) {
         if (!organisation.isDemo) {
             throw new Error(
@@ -55,6 +55,7 @@ async function ensureDemoOrganisation() {
 
     const archived = await Organisation.findOne({ code: ORGANISATION.code })
         .setOptions({ withDeleted: true })
+        .select("+isDemo")
         .sort({ updatedAt: -1 });
     if (archived) {
         if (!archived.isDemo) {
@@ -138,6 +139,7 @@ function quizRecord(competency, orgId) {
         questions: [
             {
                 id: "demo-question-1",
+                isDemo: true,
                 question: `Which statement best describes ${competency.name}?`,
                 options: ["Option A", "Option B", "Option C"],
                 correctOptionIndex: 1,
@@ -145,6 +147,7 @@ function quizRecord(competency, orgId) {
             },
             {
                 id: "demo-question-2",
+                isDemo: true,
                 question: `Choose the next step for ${competency.name}.`,
                 options: ["Option A", "Option B", "Option C"],
                 correctOptionIndex: 0,
@@ -152,6 +155,7 @@ function quizRecord(competency, orgId) {
             },
             {
                 id: "demo-question-3",
+                isDemo: true,
                 question: `Select a practical application of ${competency.name}.`,
                 options: ["Option A", "Option B", "Option C"],
                 correctOptionIndex: 2,
@@ -176,6 +180,7 @@ function attemptRecord(learnerIndex, skillIndex, learnerId, competency, now) {
         answers: [
             {
                 questionId: "demo-question-1",
+                isDemo: true,
                 questionText: `Which statement best describes ${competency.name}?`,
                 selectedOptionIndex: passed ? 1 : 0,
                 isCorrect: passed,
@@ -184,6 +189,7 @@ function attemptRecord(learnerIndex, skillIndex, learnerId, competency, now) {
             },
             {
                 questionId: "demo-question-2",
+                isDemo: true,
                 questionText: `Choose the next step for ${competency.name}.`,
                 selectedOptionIndex: 0,
                 isCorrect: true,
@@ -192,6 +198,7 @@ function attemptRecord(learnerIndex, skillIndex, learnerId, competency, now) {
             },
             {
                 questionId: "demo-question-3",
+                isDemo: true,
                 questionText: `Select a practical application of ${competency.name}.`,
                 selectedOptionIndex: 2,
                 isCorrect: true,

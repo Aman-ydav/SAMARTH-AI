@@ -108,10 +108,28 @@ describe("getCurrentUser, getProfile, findUserByEmail", () => {
 
     it("includes the timezone in the profile", async () => {
         const user = await create();
-        expect(await getProfile(user._id)).toMatchObject({
+        const profile = await getProfile(user._id);
+        expect(profile).toMatchObject({
             id: String(user._id),
             timezone: "Asia/Kolkata",
         });
+        expect(Object.keys(profile).sort()).toEqual(
+            [
+                "authProviders",
+                "avatar",
+                "email",
+                "emailVerified",
+                "hasPassword",
+                "id",
+                "locale",
+                "mustChangePassword",
+                "name",
+                "orgId",
+                "role",
+                "status",
+                "timezone",
+            ].sort()
+        );
     });
 
     it("answers 404 for an unknown or soft-deleted user", async () => {
