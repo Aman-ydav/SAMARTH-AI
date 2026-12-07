@@ -37,6 +37,7 @@
     "test:api": "node tests/setup/runApiTests.js",
     "db:sync-indexes": "node src/db/syncIndexes.js",
     "seed": "node src/seed/runSeed.js",
+    "seed:demo": "node src/seed/runSeed.js --demo",
     "migrate": "node src/db/migrate.js"
   },
   "keywords": [],

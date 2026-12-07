@@ -62,6 +62,9 @@ import {
     lazyNotifications,
     lazyOnboarding,
     lazyAdminAudit,
+    lazyAdminOverview,
+    lazyAdminAnalytics,
+    lazyAdminDepartments,
     lazyAdminInvites,
     lazyAdminSettings,
     lazyAdminUsers,
@@ -184,11 +187,15 @@ const trainerRoutes = [
 ];
 
 const adminRoutes = [
-    soon(PATHS.admin, "nav:sidebar.adminOverview"),
-    soon(PATHS.adminAnalytics, "nav:sidebar.analytics"),
+    route(PATHS.admin, lazyAdminOverview, "nav:sidebar.adminOverview"),
+    route(PATHS.adminAnalytics, lazyAdminAnalytics, "nav:sidebar.analytics"),
     route(PATHS.adminUsers, lazyAdminUsers, "nav:sidebar.users"),
     route(PATHS.adminInvites, lazyAdminInvites, "nav:sidebar.invites"),
-    soon(PATHS.adminDepartments, "nav:sidebar.departments"),
+    route(
+        PATHS.adminDepartments,
+        lazyAdminDepartments,
+        "nav:sidebar.departments"
+    ),
     route(PATHS.adminAudit, lazyAdminAudit, "nav:sidebar.audit"),
     soon(PATHS.adminIntegrations, "nav:sidebar.integrations"),
     route(PATHS.adminSettings, lazyAdminSettings, "nav:sidebar.adminSettings"),

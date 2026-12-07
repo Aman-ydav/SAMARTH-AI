@@ -13,6 +13,7 @@ import {
     auditReducer,
     invitesReducer,
 } from "@/features/admin";
+import { adminAnalyticsReducer } from "@/features/admin/slice/adminAnalyticsSlice";
 import { certificatesReducer } from "@/features/certificates/slice/certificatesSlice";
 import { organisationSettingsReducer } from "@/features/admin/slice/organisationSettingsSlice";
 import { competencyProfileReducer } from "@/features/competencies/slice/competencyProfileSlice";
@@ -32,6 +33,7 @@ const appReducer = combineReducers({
     sessions: sessionsReducer,
     invites: invitesReducer,
     adminUsers: adminUsersReducer,
+    adminAnalytics: adminAnalyticsReducer,
     audit: auditReducer,
     certificates: certificatesReducer,
     competencyProfile: competencyProfileReducer,

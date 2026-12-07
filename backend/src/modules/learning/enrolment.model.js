@@ -3,6 +3,7 @@ import { toJsonPlugin } from "#db/toJsonPlugin.js";
 
 const enrolmentSchema = new mongoose.Schema(
     {
+        isDemo: { type: Boolean, default: false },
         userId: {
             type: mongoose.Schema.Types.ObjectId,
             ref: "User",

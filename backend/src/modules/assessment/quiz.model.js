@@ -43,6 +43,7 @@ const questionSchema = new mongoose.Schema(
 const quizSchema = new mongoose.Schema(
     {
         _id: { type: String, required: true, trim: true, maxlength: 64 },
+        isDemo: { type: Boolean, default: false },
         organisationId: {
             type: mongoose.Schema.Types.ObjectId,
             ref: "Organisation",
