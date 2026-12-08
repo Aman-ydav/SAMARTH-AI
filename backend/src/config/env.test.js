@@ -50,6 +50,7 @@ describe("parseEnv: valid configuration", () => {
             cookies: { sameSite: "lax", secure: false, csrfEnabled: true },
             email: { transport: "log", fromName: "SAMARTH AI" },
             rateLimit: { windowMs: 60_000, max: 100, ipMultiplier: 1 },
+            llm: { provider: "mock" },
         });
         expect(config.auth.accessExpiryMs).toBe(15 * 60_000);
         expect(config.auth.refreshExpiryMs).toBe(7 * 24 * 3600_000);

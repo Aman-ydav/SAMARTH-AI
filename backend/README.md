@@ -70,6 +70,12 @@ Every route of the Express app is a request in `postman/samarthAi.postman_collec
 Every variable is documented in `.env.sample` and `../../docs/15-env-variables.md`. `NODE_ENV=test` supplies safe defaults
 for tests (memory email transport, silent logs, generated placeholder secrets) and never reads a `.env` file.
 
+## LLM service
+
+`LLM_PROVIDER` defaults to `mock`. The deterministic mock provider runs offline; the versioned `mcq-v1` prompt is available
+through `src/ai/llmService.js`. Non-mock provider choices currently fail closed because no vendor integration has been
+selected or configured. Tests use mock providers only and do not call an AI API.
+
 ## Layout
 
 `src/` has `config constants db middlewares utils services integrations modules` (plus `jobs events realtime ai seed` when
